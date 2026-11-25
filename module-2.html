@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winemaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lab{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.lab{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.chart{background:var(--bg);border:1px solid var(--line);border-radius:18px;min-height:380px}
+.chart svg text{stroke:var(--bg)}
+.big{font-family:var(--display);font-size:clamp(30px,4vw,40px);font-weight:700;color:var(--claret);line-height:1.1;margin:8px 0 2px}
+.res{font-size:15px;margin:6px 0 0}
+.lbl{font-size:14px;color:var(--muted);margin:10px 0 0}
+.vats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.vat{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;transition:border-color .2s,transform .2s}
+.vat:hover{border-color:var(--claret);transform:translateY(-3px)}
+.vat svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto 8px}
+.vat b{font-family:var(--display);font-size:19px;display:block}
+.vat span{font-size:15px}
+.skins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.skin{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px}
+.skin svg{flex:none;width:64px;height:64px;transition:transform .3s}
+.skin:hover svg{transform:scale(1.12)}
+.skin b{display:block;font-size:16px}
+.mlc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--panel);border-radius:18px;padding:18px}
+.acid{text-align:center;padding:10px;border-radius:14px;transition:transform .25s}
+.acid:hover{transform:scale(1.04)}
+.acid svg{width:84px;height:84px}
+.acid b{display:block;font-family:var(--display);font-size:20px}
+.acid span{font-size:15px}
+.arrow{text-align:center;font-size:14px;color:var(--muted)}
+.arrow svg{width:56px;height:24px;display:block;margin:0 auto 4px}
+.layers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.layer{border-radius:14px;padding:16px;border:1px solid var(--line);transition:transform .2s}
+.layer:hover{transform:translateY(-3px)}
+.layer h3{font-size:20px;margin-bottom:4px}
+.layer p{font-size:15px;margin:0}
+.P{background:var(--leafsoft)}.S{background:var(--strawsoft)}.T{background:var(--redsoft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px dashed var(--muted);background:var(--bg);color:var(--ink);font:600 15px var(--text);cursor:pointer;transition:background .25s,border-color .25s}
+.chip:hover{border-color:var(--claret)}
+.chip small{font-weight:400;margin-left:6px;color:var(--muted)}
+.chip.P,.chip.S,.chip.T{border-style:solid}
+.chip.P{border-color:var(--leaf)}.chip.S{border-color:var(--straw)}.chip.T{border-color:var(--claret)}
+.age{height:20px;border-radius:10px;background:linear-gradient(90deg,#3d1f63,#7d1733,#8a4b2a,#6b4a2b);margin:8px 0 6px}
+.agel{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+.steps li>span{width:2.2em;height:2.2em;border-radius:50%;background:var(--claret);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.riddle{background:var(--panel);border-radius:18px;padding:18px;text-align:center}
+.riddle svg{width:180px;height:220px;display:block;margin:0 auto}
+#btl{transform-box:view-box;transform-origin:90px 110px;transform:rotate(-55deg);transition:transform 1.6s ease-in-out}
+#sed{transform-box:fill-box;transform-origin:center;transition:transform 1.6s ease-in-out}
+.riddle svg{overflow:visible}
+.riddle.done #btl{transform:rotate(-180deg)}
+.riddle.done #sed{transform:translateY(-122px) scaleX(.6)}
+.vs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:18px}
+@media(max-width:600px){.mlc{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a class="cur" href="module-2.html" aria-current="page"><b class="n">2</b> Winemaking</a>
+   <span class="off"><b class="n">3</b> Grape varieties <i>soon</i></span>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <span class="off"><b class="n">5</b> Tasting (SAT) <i>soon</i></span>
+   <span class="off"><b class="n">6</b> Food &amp; wine <i>soon</i></span>
+   <span class="off"><b class="n">7</b> Storage &amp; service <i>soon</i></span>
+  </nav>
+  <div class="kicker">Module 2</div>
+  <h1>Winemaking</h1>
+  <p class="lede">Yeast turns sugar into alcohol. When and how the winemaker lets that happen, and what touches the wine on the way, decides whether it ends up dry or sweet, light or strong, fresh or toasty.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="lab-h">
+ <div class="wrap lab">
+  <div class="chart fig" id="ferm" role="img" aria-label="Fermentation chart: sugar falls and alcohol rises until fermentation stops. Adding spirit makes alcohol jump."></div>
+  <div>
+   <h3 id="lab-h">Stop the yeast, keep the sugar</h3>
+   <p class="small muted" style="margin-bottom:8px">Pick a wine, or set your own stopping point.</p>
+   <div class="seg" role="group" aria-label="Wine style presets" id="pre">
+    <button type="button" data-p="0">Dry table wine</button>
+    <button type="button" data-p="1">Sweet Riesling</button>
+    <button type="button" data-p="2">Port</button>
+    <button type="button" data-p="3">Fino Sherry</button>
+   </div>
+   <label for="stop" class="lbl" style="display:block">Fermentation stops at <b id="stopv"></b> of the way</label>
+   <input type="range" id="stop" min="20" max="100" step="5" value="100">
+   <div class="lbl">How it's stopped</div>
+   <div class="seg" role="group" aria-label="Stopping method">
+    <button type="button" id="mc" aria-pressed="true">Chill, then filter</button>
+    <button type="button" id="ms" aria-pressed="false">Add grape spirit</button>
+   </div>
+   <div class="big" id="big"></div>
+   <div class="meter"><span>Sugar left</span><div class="bar"><i id="ms1"></i></div><span class="v" id="vs1"></span></div>
+   <div class="meter"><span>Alcohol</span><div class="bar"><i id="ma1"></i></div><span class="v" id="va1"></span></div>
+   <p class="res" id="desc"></p>
+  </div>
+ </div>
+ <p class="wrap small muted" style="margin-top:14px">Figures are rounded teaching values: a juice with about 220 g/L of sugar ferments fully to about 13% alcohol.</p>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>What fermentation does</h2>
+   <p><b>Yeast + sugar → alcohol + carbon dioxide</b> (plus some heat). Left alone, yeast keeps going until the sugar runs out, so the wine finishes <b>dry</b>.</p>
+   <p>Yeast is alive and multiplies fast in sweet juice. Starting with less yeast doesn't leave sugar behind: the yeast just grows until it finishes the job.</p>
+  </div>
+  <div class="callout">
+   <b>Grape sugar is not wine sugar.</b> Climate sets how much sugar is in the grapes. Fermentation decides how much is left in the wine. Cool-climate grapes have less sugar, but a German Riesling can still be sweet if the winemaker stops fermentation early. Its high acidity then balances the sweetness, so it tastes fresh rather than heavy.
+  </div>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+ <div class="wrap two wide-r">
+  <div>
+   <h2>Red or white: what the skins give</h2>
+   <p>The juice of nearly all grapes is pale. A red wine gets its <b>colour</b>, its <b>tannin</b> and much of its <b>flavour</b> from fermenting with the black grape skins. A white wine is fermented as juice only, with the skins removed first.</p>
+   <p><b>Tannin</b> feels grippy and drying in the mouth, like strong black tea. You feel it on your gums and teeth rather than taste it.</p>
+   <p>Body comes from alcohol as well as skins, so a warm-climate Cabernet is full partly because of its thick skins and partly because of its higher alcohol.</p>
+  </div>
+  <div>
+   <div class="vats">
+    <div class="vat">
+     <svg viewBox="0 0 170 150" aria-hidden="true"><path d="M30 20 H140 L132 140 H38Z" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linejoin="round"/><path d="M36 50 H134 L131 136 H40Z" fill="#6d1430"/><g fill="#2c0b1f"><circle cx="55" cy="58" r="7"/><circle cx="72" cy="55" r="6"/><circle cx="90" cy="59" r="7"/><circle cx="108" cy="55" r="6"/><circle cx="122" cy="60" r="6"/><circle cx="64" cy="66" r="5"/><circle cx="100" cy="67" r="5"/></g><circle cx="60" cy="100" r="3" fill="#fff" opacity=".35"/><circle cx="110" cy="115" r="2" fill="#fff" opacity=".35"/></svg>
+     <b>Red wine</b><span>Juice and skins ferment together: colour, tannin, red and black fruit.</span>
+    </div>
+    <div class="vat">
+     <svg viewBox="0 0 170 150" aria-hidden="true"><path d="M30 20 H140 L132 140 H38Z" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linejoin="round"/><path d="M36 50 H134 L131 136 H40Z" fill="#ecd27a"/><circle cx="60" cy="100" r="3" fill="#fff" opacity=".7"/><circle cx="110" cy="115" r="2" fill="#fff" opacity=".7"/><circle cx="85" cy="80" r="2.5" fill="#fff" opacity=".7"/></svg>
+     <b>White wine</b><span>Juice only, skins removed first: no tannin, citrus to tropical fruit.</span>
+    </div>
+   </div>
+   <div class="skins">
+    <div class="skin"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#2c0b2a"/><circle cx="32" cy="32" r="17" fill="#d9e3a8"/><circle cx="24" cy="22" r="5" fill="#fff" opacity=".3"/></svg><span><b>Thick skin</b>Cabernet Sauvignon: deep colour, high tannin, fuller</span></div>
+    <div class="skin"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#7a2a4c"/><circle cx="32" cy="32" r="24" fill="#d9e3a8"/><circle cx="24" cy="22" r="5" fill="#fff" opacity=".3"/></svg><span><b>Thin skin</b>Pinot Noir: pale colour, low tannin, lighter</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two">
+  <div>
+   <h2>Keeping sweetness: how to stop fermentation</h2>
+   <p>To leave natural grape sugar in the wine, the winemaker has to stop the yeast before it finishes. Stopping early means less sugar has turned into alcohol, so the wine is sweeter <i>and</i> lower in alcohol, unless spirit is added.</p>
+   <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Method</th><th>What happens</th><th>Result</th></tr></thead>
+    <tbody>
+     <tr><td><b>Chill</b></td><td>Cold makes yeast dormant. It is then filtered out, or sulphur dioxide is added, so it can't restart.</td><td>Sweet, low alcohol (e.g. sweet German Riesling)</td></tr>
+     <tr><td><b>Add grape spirit</b></td><td>High-strength spirit raises the alcohol so high that the yeast dies.</td><td>Fortified wine, high alcohol (e.g. Port)</td></tr>
+     <tr><td><b>Use less yeast</b></td><td>Doesn't work: yeast multiplies until the sugar is gone.</td><td>Still dry</td></tr>
+     <tr><td><b>Heat it</b></td><td>Not used: heat would damage the wine's flavours.</td><td></td></tr>
+    </tbody>
+   </table>
+   </div>
+  </div>
+  <div>
+   <h2>Port and Sherry: same tool, different timing</h2>
+   <p>Both are fortified with grape spirit. The difference is <b>when</b> it goes in.</p>
+   <div class="layers">
+    <div class="layer T"><h3>Port</h3><p>Spirit is added <b>partway through</b> fermentation. The yeast dies with lots of sugar still in the wine. Result: <b>sweet</b>, about 19–22% alcohol.</p></div>
+    <div class="layer S"><h3>Fino Sherry</h3><p>Fermentation runs to the end first, using up the sugar. Spirit is added <b>afterwards</b>. Result: <b>dry</b>, about 15% alcohol.</p></div>
+   </div>
+   <p class="small muted" style="margin-top:12px">Try both presets in the chart at the top to see the difference.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two wide-l">
+  <div>
+   <h2>Malolactic conversion: softening the acid</h2>
+   <p>After the alcoholic fermentation, bacteria can turn the wine's sharp <b>malic acid</b> into softer <b>lactic acid</b>. The names give it away: <i>malum</i> is Latin for apple and <i>lactis</i> means milk.</p>
+   <p>It <b>lowers acidity</b>, makes the wine feel <b>smoother</b> and adds <b>buttery</b> flavours.</p>
+   <ul>
+    <li><b>Most red wines</b> go through it.</li>
+    <li><b>Cool-climate whites</b> such as Chablis can use it to soften high acidity.</li>
+    <li><b>Buttery California Chardonnay</b> uses it as a style choice, even though warm sites already give lower acidity.</li>
+    <li><b>Riesling and Sauvignon Blanc</b> usually avoid it, because their appeal is crisp freshness and pure fruit.</li>
+   </ul>
+  </div>
+  <div class="mlc" aria-label="Malic acid converts to lactic acid">
+   <div class="acid"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 22 C30 12 10 18 12 42 C14 66 32 76 42 70 C52 76 70 66 72 42 C74 18 54 12 42 22Z" fill="#8cc152"/><path d="M42 22 C44 14 48 8 54 6" stroke="#6b4a2b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="28" cy="34" rx="6" ry="9" fill="#fff" opacity=".35"/></svg><b>Malic acid</b><span>sharp, like green apple</span></div>
+   <div class="arrow"><svg viewBox="0 0 56 24" aria-hidden="true"><path d="M2 12 H48 M40 4 L50 12 L40 20" stroke="var(--claret)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>bacteria</div>
+   <div class="acid"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M24 30 L32 14 H52 L60 30 V76 H24Z" fill="#f6f1e4" stroke="var(--muted)" stroke-width="3" stroke-linejoin="round"/><path d="M24 30 H60" stroke="var(--muted)" stroke-width="3"/><rect x="30" y="44" width="24" height="16" rx="4" fill="#7fb7d6"/></svg><b>Lactic acid</b><span>soft, like milk; buttery</span></div>
+  </div>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+ <div class="wrap">
+  <h2>Three layers of aroma</h2>
+  <p>WSET sorts every aroma by where it comes from. This is how you'll describe wines in the tasting module.</p>
+  <div class="layers">
+   <div class="layer P"><h3>Primary: the grape</h3><p>From the grape and fermentation: fresh fruit and flowers. Lemon, green apple, peach, cherry, blackberry.</p></div>
+   <div class="layer S"><h3>Secondary: the winemaker</h3><p>From winemaking choices. Oak gives vanilla, toast, smoke and cloves. Malolactic conversion gives butter and cream. Ageing on dead yeast gives bread and biscuit.</p></div>
+   <div class="layer T"><h3>Tertiary: time</h3><p>From ageing in barrel and bottle. Fresh fruit turns dried or stewed (fig, prune), with leather, mushroom, tobacco and earth.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Test yourself</h3>
+  <p class="small muted">Decide primary, secondary or tertiary, then tap each aroma to check.</p>
+  <div class="chips" id="chips"></div>
+  <button type="button" class="btn" id="chipreset">Hide answers</button>
+  <h3 style="margin-top:28px">How fruit changes with age</h3>
+  <div class="age" aria-hidden="true"></div>
+  <div class="agel"><span>Fresh blackberry, cherry</span><span>Riper, softer fruit</span><span>Dried fig, prune</span><span>Leather, mushroom</span></div>
+  <p style="margin-top:12px">As a red ages, the bright fresh fruit fades and turns dried or cooked, while tertiary notes build. A Rioja Gran Reserva shows much more of this than a young Crianza (see Module 4).</p>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two wide-l">
+  <div>
+   <h2>Sparkling wine: where the bubbles come from</h2>
+   <p>Both methods start with a still base wine and add yeast and sugar for a <b>second fermentation</b>. The carbon dioxide it makes is trapped, so it dissolves into the wine as bubbles. The difference is where that happens.</p>
+   <h3>Traditional method (Champagne)</h3>
+   <ol class="steps">
+    <li><span>1</span><div>Add yeast and sugar to the base wine and seal each bottle with a crown cap.</div></li>
+    <li><span>2</span><div>Second fermentation happens <b>in the bottle</b>. The CO₂ can't escape.</div></li>
+    <li><span>3</span><div>The wine rests on the dead yeast (lees), which adds bread, biscuit and toast aromas.</div></li>
+    <li><span>4</span><div><b>Riddling:</b> bottles are turned and tilted until upside down, so the sediment slides into the <b>neck</b>.</div></li>
+    <li><span>5</span><div><b>Disgorging:</b> the neck is frozen, the cap removed, and the pressure pushes the plug of sediment out.</div></li>
+    <li><span>6</span><div>A little wine and sugar tops it up, then the cork goes in.</div></li>
+   </ol>
+  </div>
+  <div>
+   <div class="riddle" id="riddle">
+    <svg viewBox="0 0 180 220" aria-hidden="true"><g id="btl"><rect x="74" y="20" width="32" height="18" rx="3" fill="#b8b8b8"/><path d="M76 36 H104 V70 C104 84 122 92 122 110 V196 C122 202 118 206 112 206 H68 C62 206 58 202 58 196 V110 C58 92 76 84 76 70Z" fill="#2f4a2a"/><path d="M66 112 V194" stroke="#fff" stroke-width="5" opacity=".18" stroke-linecap="round"/><g id="sed"><ellipse cx="90" cy="196" rx="20" ry="5" fill="#e8d9a8"/></g></g></svg>
+    <button type="button" class="btn" id="turn">Riddle the bottle</button>
+    <p class="small muted" style="margin:10px 0 0">The sediment ends up in the neck, not the base, ready to be removed.</p>
+   </div>
+   <div class="vs">
+    <div class="card"><h3>Tank method (Prosecco)</h3><p>Second fermentation in a large sealed steel tank, then filtered and bottled under pressure. Quicker and cheaper, and keeps fresh, fruity aromas like pear and apple.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Fermentation:</b> yeast turns sugar into alcohol and CO₂. Left alone, it runs until the wine is dry.</li>
+   <li><b>Skins give red wine</b> its colour, tannin and much of its flavour. White wine ferments as juice only.</li>
+   <li><b>Thick skins</b> (Cabernet Sauvignon) mean more colour and tannin than <b>thin skins</b> (Pinot Noir).</li>
+   <li><b>Grape sugar ≠ wine sugar.</b> Sweetness depends on stopping fermentation, not just on climate.</li>
+   <li><b>Stop fermentation</b> by chilling and filtering (sweet, low alcohol) or adding spirit (sweet, high alcohol).</li>
+   <li><b>Port</b> is fortified mid-fermentation (sweet). <b>Fino Sherry</b> is fortified after (dry).</li>
+   <li><b>Malolactic conversion</b> turns sharp malic acid into soft lactic acid: lower acidity, smoother, buttery.</li>
+   <li><b>Primary</b> aromas come from the grape, <b>secondary</b> from winemaking (oak, MLC, lees), <b>tertiary</b> from ageing.</li>
+   <li><b>Traditional method</b> (Champagne): second fermentation in the bottle, riddling, disgorging. <b>Tank method</b> (Prosecco): in a steel tank, cheaper and fruitier.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="index.html"><small>Previous</small><b>← 1 Grape growing</b></a>
+ <a class="nx" href="module-4.html"><small>Next available</small><b>4 Regions &amp; labels →</b></a>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SUG=220,NAT=13,AMAX=22;
+const P=[{p:1,sp:false},{p:.62,sp:false},{p:.45,sp:true},{p:1,sp:true}];
+let p=1,sp=false,shown=1,anim=0;
+const fz=$('ferm');
+const calc=x=>{const sug=SUG*(1-x)*(sp?.8:1),alc=sp?(x>=.999?15:20):NAT*x;return{sug,alc}};
+const sweet=g=>g<4?'Dry':g<12?'Off-dry':g<45?'Medium':'Sweet';
+const draw=()=>{
+ const W=fz.clientWidth,H=fz.clientHeight,sm=W<520,ml=sm?40:52,mr=sm?40:52,mt=30,mb=44,iw=W-ml-mr,ih=H-mt-mb;
+ const X=t=>ml+t/1.2*iw,YS=v=>mt+(1-v/SUG)*ih,YA=v=>mt+(1-v/AMAX)*ih,x=shown;
+ const r=calc(x);
+ let ds='',da='',gs='',ga='';
+ for(let t=0;t<=1.0001;t+=.02){const s=SUG*(1-t),a=NAT*t;if(t<=x+1e-6){ds+=(ds?'L':'M')+X(t)+' '+YS(s);da+=(da?'L':'M')+X(t)+' '+YA(a)}else{gs+=(gs?'L':'M')+X(t)+' '+YS(s);ga+=(ga?'L':'M')+X(t)+' '+YA(a)}}
+ const sEnd=YS(r.sug),aPre=YA(NAT*x),aEnd=YA(r.alc);
+ ds+=`L${X(x)} ${sEnd}L${X(1.2)} ${sEnd}`;
+ da+=`L${X(x)} ${aEnd}L${X(1.2)} ${aEnd}`;
+ const area=ds+`L${X(1.2)} ${mt+ih}L${X(0)} ${mt+ih}Z`;
+ const tick=(v,Y,side)=>`<text x="${side?ml+iw+8:ml-8}" y="${Y(v)+5}" text-anchor="${side?'start':'end'}" style="font-size:13px;fill:var(--muted)">${v}</text>`;
+ fz.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+ <path d="${area}" fill="var(--strawsoft)"/>
+ <line x1="${ml}" y1="${mt+ih}" x2="${ml+iw}" y2="${mt+ih}" stroke="var(--muted)"/>
+ ${tick(0,YS,0)}${tick(220,YS,0)}${sm?'':tick(110,YS,0)}${tick(0,YA,1)}${tick(22,YA,1)}${sm?'':tick(11,YA,1)}
+ <text x="${ml-8}" y="${mt-12}" style="font-size:13px;fill:var(--straw);font-weight:700">Sugar g/L</text>
+ <text x="${ml+iw+8}" y="${mt-12}" text-anchor="end" style="font-size:13px;fill:var(--claret);font-weight:700">Alcohol %</text>
+ <text x="${ml}" y="${H-12}" style="font-size:13px;fill:var(--muted)">Fermentation →</text>
+ <text x="${X(1.1)}" y="${H-12}" text-anchor="middle" style="font-size:13px;fill:var(--muted)">Bottle</text>
+ <path d="${gs}" fill="none" stroke="var(--straw)" stroke-width="3" stroke-dasharray="4 5" opacity=".6"/>
+ <path d="${ga}" fill="none" stroke="var(--claret)" stroke-width="3" stroke-dasharray="4 5" opacity=".6"/>
+ <line x1="${X(x)}" y1="${mt}" x2="${X(x)}" y2="${mt+ih}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>
+ <text x="${X(x)-6}" y="${mt+16}" text-anchor="end" style="font-size:13px;font-weight:700">${x>=.999?'Finished':'Stopped'}</text>
+ <path d="${ds}" fill="none" stroke="var(--straw)" stroke-width="5" stroke-linejoin="round"/>
+ <path d="${da}" fill="none" stroke="var(--claret)" stroke-width="5" stroke-linejoin="round"/>
+ ${sp?`<text x="${X(x)+8}" y="${(aPre+aEnd)/2+5}" style="font-size:14px;font-weight:700;fill:var(--claret)">+ spirit</text>`:''}
+ </svg>`;
+};
+const out=()=>{
+ const r=calc(p);
+ $('stopv').textContent=Math.round(p*100)+'%';
+ $('big').textContent=`${sweet(r.sug)}, ${r.alc.toFixed(r.alc%1?1:0)}% alcohol`;
+ $('ms1').style.width=Math.min(100,r.sug/SUG*100)+'%';$('vs1').textContent=Math.round(r.sug)+' g/L';
+ $('ma1').style.width=r.alc/AMAX*100+'%';$('va1').textContent=r.alc.toFixed(1)+'%';
+ let d;
+ if(p>=.999&&!sp)d='The yeast ate all the sugar: a dry table wine, around 13%. The method doesn\'t matter because there was nothing left to stop.';
+ else if(p>=.999&&sp)d='Fermentation finished dry, then spirit was added: the Fino Sherry route. Dry but strong.';
+ else if(sp)d='Spirit killed the yeast while lots of sugar was left: the Port route. Sweet and strong.';
+ else d='Chilling stopped the yeast early, then it was filtered out: sweet and low in alcohol, like many German Rieslings.';
+ $('desc').textContent=d;
+ $('mc').setAttribute('aria-pressed',!sp);$('ms').setAttribute('aria-pressed',sp);
+ $('stop').value=Math.round(p*100);
+ document.querySelectorAll('#pre button').forEach(b=>{const q=P[+b.dataset.p];b.setAttribute('aria-pressed',Math.abs(q.p-p)<.01&&q.sp===sp)});
+};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go=()=>{
+ out();cancelAnimationFrame(anim);
+ if(reduce){shown=p;draw();return}
+ const a=shown,b=p,t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/700),e=1-(1-k)**3;shown=a+(b-a)*e;draw();if(k<1)anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step);
+};
+document.querySelectorAll('#pre button').forEach(b=>b.addEventListener('click',()=>{const q=P[+b.dataset.p];p=q.p;sp=q.sp;go()}));
+$('stop').addEventListener('input',e=>{p=+e.target.value/100;shown=p;out();draw()});
+$('mc').addEventListener('click',()=>{sp=false;go()});
+$('ms').addEventListener('click',()=>{sp=true;go()});
+const ro=new ResizeObserver(draw);ro.observe(fz);
+p=.45;sp=true;shown=1;go();
+
+/* aroma quiz */
+const A=[['Blackberry','P'],['Vanilla','S'],['Leather','T'],['Butter','S'],['Dried fig','T'],['Lemon','P'],['Toast','S'],['Mushroom','T'],['Cherry','P'],['Tobacco','T'],['Biscuit','S'],['Violet','P']];
+const N={P:'primary',S:'secondary',T:'tertiary'};
+const ch=$('chips');
+const renderChips=()=>{ch.innerHTML=A.map((a,i)=>`<button type="button" class="chip" data-i="${i}">${a[0]}</button>`).join('')};
+renderChips();
+ch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const a=A[+b.dataset.i];b.className='chip '+a[1];b.innerHTML=`${a[0]}<small>${N[a[1]]}</small>`});
+$('chipreset').addEventListener('click',renderChips);
+
+/* riddling */
+const rd=$('riddle'),tb=$('turn');
+tb.addEventListener('click',()=>{const d=rd.classList.toggle('done');tb.textContent=d?'Reset the bottle':'Riddle the bottle'});
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

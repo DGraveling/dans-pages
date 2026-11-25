@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grape Growing and Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.dial{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.dial{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.scene{border-radius:18px;overflow:hidden;min-height:360px;background:#cfe3ea}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:14px;color:var(--muted);margin-top:-4px}
+.stops span:nth-child(2),.stops span:nth-child(3){text-align:center}.stops span:last-child{text-align:right}
+.ctrl h3{margin-top:4px}
+.readout{font-family:var(--display);font-size:30px;font-weight:700;color:var(--claret);margin:2px 0 4px}
+.ladder{display:flex;flex-direction:column-reverse;gap:6px;margin:14px 0;border-left:4px solid var(--line);border-right:4px solid var(--line);padding:6px 8px;border-radius:6px}
+.rung{padding:8px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:15px;transition:background .35s,color .35s,border-color .35s}
+.rung b{display:block;font-size:15px}
+.rung.on{background:var(--claret);border-color:var(--claret);color:var(--bg)}
+.ladhead{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.ex{font-size:15px;margin:0}
+.note{font-size:15px;padding:10px 14px;border-radius:10px;background:var(--strawsoft);margin-top:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.flow span{padding:8px 14px;border-radius:999px;background:var(--strawsoft);font-weight:600;font-size:15px}
+.flow i{font-style:normal;color:var(--muted)}
+.flow .down{background:var(--redsoft)}
+.season{background:var(--panel);border-radius:16px;padding:14px}
+.season .fig{min-height:300px}
+.ic{width:56px;height:56px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.cal div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.cal b{display:block;font-family:var(--display);font-size:18px}
+.calscene{border-radius:16px;overflow:hidden;aspect-ratio:2.2/1}
+.calscene svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a class="cur" href="index.html" aria-current="page"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <span class="off"><b class="n">3</b> Grape varieties <i>soon</i></span>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <span class="off"><b class="n">5</b> Tasting (SAT) <i>soon</i></span>
+   <span class="off"><b class="n">6</b> Food &amp; wine <i>soon</i></span>
+   <span class="off"><b class="n">7</b> Storage &amp; service <i>soon</i></span>
+  </nav>
+  <div class="kicker">Module 1</div>
+  <h1>Grape growing and climate</h1>
+  <p class="lede">Warmth makes sugar, sugar becomes alcohol, and acidity falls as sugar rises. Most of a wine's style starts with how warm its vineyard is.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="dial-h">
+ <div class="wrap dial">
+  <div class="scene fig" id="scene" role="img" aria-label="A vineyard scene. The sun grows stronger and the grapes riper as the climate gets warmer."></div>
+  <div class="ctrl">
+   <h3 id="dial-h">Turn up the heat</h3>
+   <div class="seg" role="group" aria-label="Grape colour">
+    <button type="button" id="g-w" aria-pressed="true">White grape</button>
+    <button type="button" id="g-r" aria-pressed="false">Black grape</button>
+   </div>
+   <label for="clim" class="small muted" style="display:block">Vineyard climate</label>
+   <input type="range" id="clim" min="0" max="3" step="1" value="0" aria-valuetext="Cool">
+   <div class="stops" aria-hidden="true"><span>Cool</span><span>Moderate</span><span>Warm</span><span>Hot</span></div>
+   <div class="readout" id="ro">Cool climate</div>
+   <div class="meter"><span>Sugar</span><div class="bar"><i id="m0"></i></div><span class="v" id="v0"></span></div>
+   <div class="meter"><span>Acidity</span><div class="bar"><i id="m1"></i></div><span class="v" id="v1"></span></div>
+   <div class="meter"><span>Alcohol</span><div class="bar"><i id="m2"></i></div><span class="v" id="v2"></span></div>
+   <div class="meter"><span>Body</span><div class="bar"><i id="m3"></i></div><span class="v" id="v3"></span></div>
+   <div class="ladhead"><span>Fruit ripeness ladder</span><span>riper ↑</span></div>
+   <div class="ladder" id="lad"></div>
+   <p class="ex"><b>Typical examples:</b> <span id="ex"></span></p>
+   <div class="note" id="note"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two wide-r">
+  <div>
+   <h2>Sugar goes up, acidity comes down</h2>
+   <div class="flow" aria-label="Cause and effect chain">
+    <span>Sun and warmth</span><i>→</i><span>Sugar in grape</span><i>→ yeast →</i><span>Alcohol</span><i>→</i><span>Body</span>
+   </div>
+   <p>As grapes ripen, sunshine and warmth build up <b>sugar</b>. In the winery, yeast turns that sugar into <b>alcohol</b>, and more alcohol makes a wine feel <b>fuller-bodied</b>, closer to milk than water in the mouth.</p>
+   <p>At the same time, <b>acidity falls</b>. So a warm-climate wine is usually riper, higher in alcohol and fuller, with softer acidity. A cool-climate wine is crisper, lighter and lower in alcohol.</p>
+   <div class="callout fix"><b>Common slip:</b> cool climates give <i>less</i> body, not more. Less warmth means less sugar, which means less alcohol, which means a lighter wine.</div>
+   <p>Soil plays a part too, mainly through water and drainage, but for sugar and acidity the climate does most of the work.</p>
+  </div>
+  <div class="season">
+   <div class="fig" id="season" role="img" aria-label="Chart of a ripening season: sugar rises and acidity falls week by week."></div>
+   <label for="pick" class="small muted" style="display:block;margin-top:8px">Choose the harvest week</label>
+   <input type="range" id="pick" min="4" max="10" step="1" value="7" aria-valuetext="Week 7">
+   <p class="small" id="pickro" style="margin:0"></p>
+  </div>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+ <div class="wrap">
+  <h2>Too hot? How growers keep freshness</h2>
+  <p>Heat isn't always better. Very hot vineyards give grapes too much sugar, so wines can be <b>too high in alcohol</b>, <b>low in acidity</b> (flat, heavy) and taste of <b>baked or jammy fruit</b>. Growers have three main fixes.</p>
+  <div class="grid3">
+   <div class="card">
+    <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 48 L22 16 L32 32 L38 24 L52 48Z" fill="var(--claret)"/><path d="M22 16 L27 25 L23 23 L18 24Z" fill="#fff"/><path d="M4 48 L22 16 L18 48Z" fill="#000" opacity=".15"/></svg>
+    <h3>Plant at altitude</h3>
+    <p>Higher vineyards are cooler, roughly half a degree for every 100 m of height. Grapes ripen more slowly and keep their acidity.</p>
+   </div>
+   <div class="card">
+    <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 30 q6 -6 12 0 t12 0 t12 0 t12 0" stroke="var(--claret)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 42 q6 -6 12 0 t12 0 t12 0 t12 0" stroke="var(--claret)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/><path d="M10 18 h30 a6 6 0 0 0 0 -8" stroke="var(--straw)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <h3>Use water and breezes</h3>
+    <p>Coastal sites get cooling winds and fog. Cool nights help too: Marlborough's sunny days and cold nights keep Sauvignon Blanc's acidity high.</p>
+   </div>
+   <div class="card">
+    <svg class="ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="10" width="44" height="40" rx="6" fill="none" stroke="var(--claret)" stroke-width="4"/><path d="M6 22 h44" stroke="var(--claret)" stroke-width="4"/><path d="M16 4 v10 M40 4 v10" stroke="var(--claret)" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="34" r="5" fill="var(--straw)"/></svg>
+    <h3>Pick earlier</h3>
+    <p>Harvesting before the grapes get too ripe means less sugar, so lower alcohol, and more acidity left in the grapes.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two">
+  <div>
+   <h2>Read the vineyard, not just the label</h2>
+   <p>A bottle of "California Chardonnay" can taste lean, lemony and high in acid, much like Chablis. That doesn't break the rule. The rule is about the <b>climate of the vineyard</b>, and California is a huge area.</p>
+   <p>Cool, foggy coastal sites sit a short drive from hot inland valleys. Same state, same grape, very different wines. A grower might also have picked early to keep freshness.</p>
+   <div class="callout">The bigger the area on the label, the less it tells you about the climate. Module 4 builds on this.</div>
+  </div>
+  <div>
+   <div class="calscene" id="calscene" role="img" aria-label="Cross-section from a foggy Pacific coast over hills to a hot sunny inland valley."></div>
+   <div class="cal">
+    <div><b>Cool coast</b>Fog and sea breezes. Higher acidity, citrus and green apple, lighter body.</div>
+    <div><b>Hot inland valley</b>Strong sun, little cooling. Riper stone and tropical fruit, more alcohol, fuller body.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Same grape, two climates</h2>
+  <p>These pairs came up in our session. In each, the grape stays the same and the climate moves the style.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Grape</th><th>Cooler site</th><th>Warmer site</th><th>What changes</th></tr></thead>
+   <tbody>
+    <tr><td>Chardonnay</td><td><b>Chablis</b> (northern Burgundy): high acidity, light body, lemon and green apple</td><td><b>California or southern Australia</b>: medium acidity, full body, peach, pineapple, mango</td><td>More alcohol and body; fruit climbs the ladder</td></tr>
+    <tr><td>Sauvignon Blanc</td><td><b>Sancerre</b> (Loire): high acidity, lemon, grapefruit, green apple</td><td><b>Marlborough</b> (New Zealand): still high acidity thanks to cool nights, gooseberry with passion fruit, very intense aroma</td><td>Riper, louder fruit; acidity kept by cold nights</td></tr>
+    <tr><td>Syrah / Shiraz</td><td><b>Northern Rhône</b>: blackberry, plum, black pepper, medium-plus body</td><td><b>Barossa Valley</b> (Australia): jammy, baked black fruit, high alcohol, full body</td><td>Fresh black fruit becomes cooked; pepper fades</td></tr>
+    <tr><td>Riesling</td><td><b>Germany</b>: high acidity, light body, low alcohol, citrus and green apple</td><td></td><td>A classic cool-climate grape</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="small muted" style="margin-top:12px">The grape sets the starting point. Syrah is a black-fruited grape even in a cool site, so climate moves it from fresh blackberry to jam, not from red to black fruit.</p>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Warmth makes sugar.</b> Yeast turns sugar into alcohol, and more alcohol gives more body.</li>
+   <li><b>Acidity falls as sugar rises.</b> Cool climates give crisp, high-acid wines; warm climates give softer ones.</li>
+   <li><b>Cool climate:</b> high acidity, lower alcohol, lighter body, citrus and green fruit (whites) or red fruit (reds).</li>
+   <li><b>Warm climate:</b> lower acidity, higher alcohol, fuller body, stone and tropical fruit (whites) or black fruit (reds).</li>
+   <li><b>The ripeness ladder:</b> citrus and green fruit, then stone fruit, then tropical. For reds: red fruit, black fruit, then jammy or baked.</li>
+   <li><b>Too hot is a problem:</b> too much alcohol, flat acidity, cooked fruit.</li>
+   <li><b>Growers keep freshness</b> with altitude, coastal breezes, fog and cool nights, and by picking earlier.</li>
+   <li><b>Judge the vineyard, not the country.</b> California and Australia have cool sites as well as hot ones.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <span><small>Previous</small><b>Start of course</b></span>
+ <a class="nx" href="module-2.html"><small>Next</small><b>2 Winemaking →</b></a>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ {n:'Cool climate',v:[25,92,28,25],t:['Low','High','~11%','Light'],w:'Chablis, German Riesling, Sancerre',r:'Red Burgundy (Pinot Noir), Loire Cabernet Franc',lw:[0],lr:[0],note:'Grapes only just ripen: crisp, fresh and light. In a cold year they can taste green and sour.',sky:['#a9cfe3','#e8f2f6'],sun:.055},
+ {n:'Moderate climate',v:[50,70,50,50],t:['Medium','Med-high','~12.5%','Medium'],w:'Marlborough Sauvignon Blanc, coastal California Chardonnay',r:'Northern Rhône Syrah, Bordeaux Cabernet Sauvignon',lw:[0,1],lr:[0,1],note:'Ripe but still fresh: a balance of fruit and acidity.',sky:['#c6dfe6','#fbf1d4'],sun:.07},
+ {n:'Warm climate',v:[75,48,72,72],t:['High','Medium','~13.5%','Med-full'],w:'Inland California and Australian Chardonnay',r:'Rioja Tempranillo, Argentine Cabernet Sauvignon',lw:[1,2],lr:[1],note:'Riper fruit, more alcohol and body, softer acidity.',sky:['#f4cf86','#fdf0cf'],sun:.085},
+ {n:'Hot climate',v:[95,28,94,92],t:['Very high','Low','14.5%+','Full'],w:'Hot inland valleys: big and soft, can lack freshness',r:'Barossa Shiraz, Australian Grenache',lw:[2],lr:[1,2],note:'Risk of too much sugar: very high alcohol, flat acidity, baked fruit. Growers fight back with altitude, breezes and earlier picking.',sky:['#ee9a52','#fbd9a6'],sun:.1}
+];
+const R={w:[['Citrus and green fruit','lemon, lime, grapefruit, green apple, pear'],['Stone fruit','peach, apricot, nectarine'],['Tropical fruit','pineapple, mango, passion fruit, banana, melon']],
+ r:[['Red fruit','redcurrant, cranberry, raspberry, red cherry'],['Black fruit','blackcurrant, blackberry, black cherry, plum'],['Jammy or baked fruit','jam, stewed and baked black fruit']]};
+const GC={w:['#a8c35c','#c7cf5a','#dfbd48','#d79a30'],r:['#8a3558','#651d4c','#48133d','#320b2d']};
+let st=0,g='w';
+const sc=$('scene');
+const drawScene=()=>{
+ const W=sc.clientWidth,H=sc.clientHeight,s=S[st],m=Math.min(W,H);
+ const cx=W*.2,cy=H*.2,sr=m*s.sun;
+ let rays='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=sr*1.35,r2=sr*(1.75+st*.18);rays+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}"/>`}
+ const hill1=`M0 ${H*.62} C${W*.25} ${H*.5} ${W*.5} ${H*.58} ${W*.7} ${H*.52} S${W} ${H*.56} ${W} ${H*.56} V${H} H0Z`;
+ const hill2=`M0 ${H*.78} C${W*.3} ${H*.66} ${W*.6} ${H*.74} ${W} ${H*.68} V${H} H0Z`;
+ let vines='';for(let row=0;row<4;row++){const y=H*(.8+row*.055);for(let x=8;x<W;x+=m*.045){vines+=`<circle cx="${x+(row%2)*m*.02}" cy="${y}" r="${m*.012+row*1.2}"/>`}}
+ const r=Math.max(9,m*.048),bx=W*.66,by=H*.3,rows=[5,4,4,3,2,1],col=GC[g][st];
+ let grapes='',y=by;
+ rows.forEach(n=>{for(let i=0;i<n;i++){const x=bx+(i-(n-1)/2)*r*1.9;grapes+=`<circle cx="${x+r*.18}" cy="${y+r*.22}" r="${r}" fill="#000" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x-r*.35}" cy="${y-r*.38}" r="${r*.28}" fill="#fff" opacity=".45"/>`}y+=r*1.65});
+ const stem=`M${bx} ${by-r} C${bx+2} ${by-r*3} ${bx-r} ${by-r*4} ${bx-r*3} ${by-r*5}`;
+ const lx=bx+r*1.6,ly=by-r*2.6,L=r*2.4;
+ const leaf=`M${lx} ${ly} c${L*.2} ${-L*.9} ${L*1.4} ${-L*1.1} ${L*1.7} ${-L*.3} c${-L*.2} ${L*.3} ${-L*.1} ${L*.7} ${-L*.5} ${L*.9} c${-L*.4} ${L*.2} ${-L*.9} ${L*.1} ${-L*1.2} ${-L*.6}Z`;
+ sc.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.sky[0]}"/><stop offset="1" stop-color="${s.sky[1]}"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#sk)"/>
+ <g class="rays" style="transform-origin:${cx}px ${cy}px" stroke="#f6b81f" stroke-width="${3+st}" stroke-linecap="round">${rays}</g>
+ <circle cx="${cx}" cy="${cy}" r="${sr}" fill="#fcd34d"/><circle cx="${cx-sr*.25}" cy="${cy-sr*.25}" r="${sr*.55}" fill="#fff3b0" opacity=".6"/>
+ <path d="${hill1}" fill="#8db36d" opacity=".75"/><path d="${hill2}" fill="#5f8f45"/>
+ <g fill="#3c6a2c">${vines}</g>
+ <path d="${stem}" stroke="#6b4a2b" stroke-width="${r*.32}" fill="none" stroke-linecap="round"/>
+ <path d="${leaf}" fill="#4e8a3a"/><path d="M${lx} ${ly} L${lx+L*1.2} ${ly-L*.5}" stroke="#a9d18e" stroke-width="2"/>
+ ${grapes}</svg>`;
+};
+const ro=new ResizeObserver(drawScene);ro.observe(sc);
+const update=()=>{
+ const s=S[st];
+ $('ro').textContent=s.n;$('clim').setAttribute('aria-valuetext',s.n.split(' ')[0]);
+ s.v.forEach((v,i)=>{$('m'+i).style.width=v+'%';$('v'+i).textContent=s.t[i]});
+ const on=g==='w'?s.lw:s.lr;
+ $('lad').innerHTML=R[g].map((x,i)=>`<div class="rung${on.includes(i)?' on':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+ $('ex').textContent=g==='w'?s.w:s.r;$('note').textContent=s.note;
+ drawScene();
+};
+$('clim').addEventListener('input',e=>{st=+e.target.value;update()});
+const setG=v=>{g=v;$('g-w').setAttribute('aria-pressed',v==='w');$('g-r').setAttribute('aria-pressed',v==='r');update()};
+$('g-w').addEventListener('click',()=>setG('w'));$('g-r').addEventListener('click',()=>setG('r'));
+update();
+
+/* ripening season chart */
+const se=$('season');let pk=7;
+const sug=t=>1/(1+Math.exp(-(t-4.5)/1.4)),acd=t=>.95-.75/(1+Math.exp(-(t-4)/1.6));
+const drawSeason=()=>{
+ const W=se.clientWidth,H=se.clientHeight,ml=12,mr=W<520?70:90,mt=40,mb=34,iw=W-ml-mr,ih=H-mt-mb;
+ const X=t=>ml+t/10*iw,Y=v=>mt+(1-v)*ih;
+ let ps='',pa='';for(let t=0;t<=10.001;t+=.25){ps+=(t?'L':'M')+X(t)+' '+Y(sug(t));pa+=(t?'L':'M')+X(t)+' '+Y(acd(t))}
+ const sm=W<520;
+ se.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+ <rect x="${X(5)}" y="${mt}" width="${X(7)-X(5)}" height="${ih}" fill="var(--leafsoft)"/>
+ <rect x="${X(8)}" y="${mt}" width="${X(10)-X(8)}" height="${ih}" fill="var(--strawsoft)"/>
+ <text x="${X(6)}" y="${mt-12}" text-anchor="middle" style="font-size:13px">${sm?'Early':'Pick early'}</text>
+ <text x="${X(9)}" y="${mt-12}" text-anchor="middle" style="font-size:13px">${sm?'Late':'Pick late'}</text>
+ <line x1="${ml}" y1="${mt+ih}" x2="${ml+iw}" y2="${mt+ih}" stroke="var(--muted)"/>
+ <text x="${ml}" y="${H-8}" style="font-size:13px;fill:var(--muted)">Weeks of ripening →</text>
+ <path d="${ps}" fill="none" stroke="var(--straw)" stroke-width="5" stroke-linecap="round"/>
+ <path d="${pa}" fill="none" stroke="var(--claret)" stroke-width="5" stroke-linecap="round"/>
+ <text x="${X(10)+8}" y="${Y(sug(10))+5}" style="fill:var(--straw);font-weight:700">Sugar</text>
+ <text x="${X(10)+8}" y="${Y(acd(10))+5}" style="fill:var(--claret);font-weight:700">Acidity</text>
+ <line x1="${X(pk)}" y1="${mt}" x2="${X(pk)}" y2="${mt+ih}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
+ <circle cx="${X(pk)}" cy="${Y(sug(pk))}" r="7" fill="var(--straw)" stroke="var(--panel)" stroke-width="3"/>
+ <circle cx="${X(pk)}" cy="${Y(acd(pk))}" r="7" fill="var(--claret)" stroke="var(--panel)" stroke-width="3"/></svg>`;
+ const sv=sug(pk),av=acd(pk),lv=v=>v>.8?'high':v>.55?'medium-plus':v>.35?'medium':'low';
+ $('pickro').textContent=`Week ${pk}: sugar ${lv(sv)}, acidity ${lv(av)}. ${pk<=6?'Fresher, lighter, lower alcohol.':pk<=8?'Ripe and balanced.':'Riper fruit, more alcohol, softer acidity.'}`;
+};
+const ro2=new ResizeObserver(drawSeason);ro2.observe(se);
+$('pick').addEventListener('input',e=>{pk=+e.target.value;e.target.setAttribute('aria-valuetext','Week '+pk);drawSeason()});
+drawSeason();
+
+/* California cross-section */
+const cs=$('calscene');
+cs.innerHTML=`<svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="cskl" x1="0" x2="1"><stop offset="0" stop-color="#b9d3e0"/><stop offset=".55" stop-color="#e9eef0"/><stop offset="1" stop-color="#f7c98a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fa6"/><stop offset="1" stop-color="#2b5c7e"/></linearGradient></defs>
+<rect width="440" height="200" fill="url(#cskl)"/>
+<circle cx="390" cy="40" r="20" fill="#fcc331"/><circle cx="384" cy="34" r="9" fill="#fff1b0" opacity=".6"/>
+<path d="M0 150 H70 V200 H0Z" fill="url(#sea)"/>
+<path d="M60 150 C90 110 120 100 150 115 C175 90 200 95 225 130 C250 160 300 160 440 158 V200 H60Z" fill="#7aa35c"/>
+<path d="M225 130 C250 160 300 160 440 158 V200 H200Z" fill="#c9a24a" opacity=".55"/>
+<g fill="#ffffff" opacity=".85"><ellipse cx="60" cy="118" rx="55" ry="16"/><ellipse cx="110" cy="104" rx="45" ry="14"/><ellipse cx="25" cy="104" rx="35" ry="12"/></g>
+<g stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"><path d="M5 70 q12 -8 24 0 t24 0"/><path d="M15 84 q12 -8 24 0 t24 0"/></g>
+<g fill="#3c6a2c"><circle cx="110" cy="124" r="3"/><circle cx="120" cy="121" r="3"/><circle cx="130" cy="120" r="3"/><circle cx="290" cy="158" r="3"/><circle cx="302" cy="158" r="3"/><circle cx="314" cy="158" r="3"/><circle cx="326" cy="158" r="3"/><circle cx="338" cy="157" r="3"/></g>
+</svg>`;
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

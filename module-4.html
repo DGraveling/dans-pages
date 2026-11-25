@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regions and Labelling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&family=Cormorant+SC:wght@600&family=Archivo+Narrow:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.labels{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.labels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bottle{display:flex;flex-direction:column;align-items:center}
+.bottle h3{align-self:flex-start;margin-bottom:12px}
+.neck{width:64px;height:54px;background:#1f3320;border-radius:6px 6px 0 0;box-shadow:inset 0 10px 0 #b8b8b8}
+.shoulder{width:min(100%,380px);height:64px;background:#1f3320;clip-path:polygon(41% 0,59% 0,92% 70%,100% 100%,0 100%,8% 70%)}
+.nw .neck{background:#33281a;box-shadow:inset 0 10px 0 #7a2a2a}
+.glass{width:min(100%,380px);background:linear-gradient(90deg,#1b2d1c,#2f4a2d 30%,#1f3320);border-radius:0 0 22px 22px;padding:26px 20px 36px}
+.nw .shoulder{background:#33281a}.nw .glass{background:linear-gradient(90deg,#2a2015,#4a3a24 30%,#33281a)}
+.paper{background:#fbf7ec;color:#2a1d14;border-radius:4px;padding:22px 18px;text-align:center;display:grid;gap:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.nw .paper{background:#f4f1ea;text-align:left;gap:6px}
+.hot{display:block;border-radius:6px;padding:4px 6px;cursor:pointer;outline-offset:2px;transition:background .2s,box-shadow .2s}
+.hot:hover,.hot:focus-visible,.hot.sel{background:rgba(233,185,49,.35);box-shadow:0 0 0 2px #c8960f}
+.ow .dom{font-family:"Cormorant SC",Georgia,serif;font-size:20px;letter-spacing:.06em}
+.ow .ap{font-family:"Cormorant SC",Georgia,serif;font-size:clamp(28px,4vw,36px);line-height:1;color:#7d1733}
+.ow .ac{font-size:13px;font-style:italic}
+.ow .row{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.nw .br{font-family:"Archivo Narrow",sans-serif;font-size:15px;color:#6b5a44}
+.nw .gr{font-family:"Archivo Narrow",sans-serif;font-size:clamp(34px,5vw,46px);line-height:1;color:#22324a}
+.nw .rg{font-size:15px}
+.nw .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-top:1px solid #d9d2c3;padding-top:8px;margin-top:6px}
+.explain{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-height:96px}
+.explain b{font-family:var(--display);font-size:20px;color:var(--claret);display:block;margin-bottom:2px}
+.explain p{margin:0}
+.flips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));margin-top:16px}
+.flip{perspective:800px;min-height:120px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:center}
+.fi{position:relative;height:100%;min-height:120px;transition:transform .6s;transform-style:preserve-3d}
+.flip:hover .fi,.flip:focus-visible .fi,.flip.open .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-content:center;padding:12px;gap:4px}
+.fa{background:var(--panel);border:1px solid var(--line)}
+.fa b{font-family:var(--display);font-size:22px}
+.fa small,.fb small{font-size:14px;color:var(--muted)}
+.fb{background:var(--claret);color:var(--bg);transform:rotateY(180deg)}
+.fb b{font-size:19px}.fb small{color:var(--bg);opacity:.85}
+.pyr{display:flex;flex-direction:column-reverse;align-items:center;gap:6px}
+.tier{min-height:56px;border-radius:10px;border:0;font:600 16px var(--text);cursor:pointer;color:#fff;padding:8px 12px;transition:filter .2s,transform .2s}
+.tier:hover,.tier:focus-visible,.tier.sel{transform:scale(1.03);filter:brightness(1.12)}
+.tier small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:10px}
+.oak{display:grid;gap:14px}
+.oakrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center}
+.oakrow b{font-family:var(--display);font-size:19px}
+.track{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--line)}
+.track i{display:flex;align-items:center;padding:0 8px;font-style:normal;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.track .o{background:#8a5a2b;color:#fff}.track .bo{background:var(--claret);color:var(--bg)}.track .x{background:color-mix(in srgb,var(--claret) 35%,var(--bg));color:var(--ink)}
+.oakrow p{grid-column:2;margin:0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cgrid{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));gap:6px;font-size:15px}
+.cgrid .h{font-weight:700;color:var(--muted);font-size:14px;padding:4px 8px}
+.cgrid .rl{font-family:var(--display);font-weight:650;font-size:17px;padding:10px 8px}
+.cell{border-radius:10px;padding:10px;transition:transform .2s}
+.cell:hover{transform:translateY(-2px)}
+.ow-c{background:var(--redsoft)}.nw-c{background:var(--strawsoft)}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cgrid .h,.cgrid .corner{display:none}.cgrid .rl{grid-column:1/-1}.cell::before{content:attr(data-c);display:block;font-size:13px;font-weight:700;color:var(--muted)}.oakrow{grid-template-columns:minmax(0,1fr)}.oakrow p{grid-column:1}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <span class="off"><b class="n">3</b> Grape varieties <i>soon</i></span>
+   <a class="cur" href="module-4.html" aria-current="page"><b class="n">4</b> Regions &amp; labels</a>
+   <span class="off"><b class="n">5</b> Tasting (SAT) <i>soon</i></span>
+   <span class="off"><b class="n">6</b> Food &amp; wine <i>soon</i></span>
+   <span class="off"><b class="n">7</b> Storage &amp; service <i>soon</i></span>
+  </nav>
+  <div class="kicker">Module 4</div>
+  <h1>Regions and labelling</h1>
+  <p class="lede">European labels usually name the place and expect you to know the grape. New World labels usually name the grape first. The smaller and more specific the place, the more the label tells you.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="lbl-h">
+ <div class="wrap">
+  <h2 id="lbl-h" style="font-size:24px;color:var(--ink)">Read two labels: hover or tap any part</h2>
+  <div class="labels">
+   <div class="bottle ow">
+    <h3>Old World: France</h3>
+    <div class="neck"></div><div class="shoulder"></div>
+    <div class="glass"><div class="paper">
+     <span class="hot dom" tabindex="0" data-k="prod1">Domaine des Sept Pierres</span>
+     <span class="hot ap" tabindex="0" data-k="place">Chablis<br>Premier Cru</span>
+     <span class="hot ac" tabindex="0" data-k="aoc">Appellation Chablis Premier Cru Contrôlée</span>
+     <span class="row"><span class="hot" tabindex="0" data-k="vin">2022</span><span class="hot" tabindex="0" data-k="abv1">12,5% vol</span></span>
+    </div></div>
+   </div>
+   <div class="bottle nw">
+    <h3>New World: USA</h3>
+    <div class="neck"></div><div class="shoulder"></div>
+    <div class="glass"><div class="paper">
+     <span class="hot br" tabindex="0" data-k="prod2">Fogline Cellars</span>
+     <span class="hot gr" tabindex="0" data-k="grape">Chardonnay</span>
+     <span class="hot rg" tabindex="0" data-k="region">Sonoma Coast, California</span>
+     <span class="row"><span class="hot" tabindex="0" data-k="vin">2023</span><span class="hot" tabindex="0" data-k="abv2">13.5% alc/vol</span></span>
+    </div></div>
+   </div>
+  </div>
+  <div class="explain" id="explain" aria-live="polite"><b>Spot the difference</b><p>The French label never mentions a grape. Hover over or tap each part to see what it tells you.</p></div>
+  <p class="small muted" style="margin:10px 0 0">Both producers are made up for this lesson.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Old World names the place, not the grape</h2>
+  <p>In Europe, the place name carries the grape because local rules restrict what can be planted. Chablis is <b>always Chardonnay</b>, even though the label never says so. Learning these pairs is a big part of the exam. Hover over or tap a card to flip it.</p>
+  <div class="flips" id="flips"></div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two">
+  <div>
+   <h2>Smaller area, more information</h2>
+   <p>A label naming a huge area such as <b>California</b> tells you little: it covers foggy coastal sites and hot inland valleys, and many grapes. A label naming a small area tells you much more, because there is less variation in climate and the rules are tighter.</p>
+   <p>In Europe, the more specific the area, the stricter the rules usually are: which grapes are allowed, and how much fruit each vine may produce (lower yields mean more concentrated grapes). Less wine and more effort mean higher costs, and usually higher prices.</p>
+   <div class="explain" id="tierx" aria-live="polite"><b>Tap a level</b><p>Each step up the pyramid is a smaller area with stricter rules.</p></div>
+  </div>
+  <div>
+   <div class="pyr" id="pyr"></div>
+   <div class="scale"><span>Broad, flexible rules</span><span>Specific, strict, pricier</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two wide-r">
+  <div>
+   <h2>Rioja's ageing terms</h2>
+   <p>Spanish labels add terms that set a <b>minimum ageing time</b>, partly in oak barrels and partly in bottle. These are minimums for red Rioja; producers can age for longer.</p>
+   <p>More time means fewer fresh <b>primary</b> fruit flavours, more <b>secondary</b> oak notes like vanilla, and more <b>tertiary</b> notes like dried fruit and leather.</p>
+   <div class="callout fix"><b>Watch the wording:</b> a Gran Reserva isn't "less fruity but more dark fruit". Its fruit is less fresh: dried and cooked rather than bright, with leather and other tertiary notes alongside.</div>
+  </div>
+  <div>
+   <div class="legend"><span style="--c:#8a5a2b">Minimum in oak</span><span style="--c:var(--claret)">Minimum in bottle</span><span style="--c:color-mix(in srgb,var(--claret) 35%,var(--bg))">Rest of the ageing, either</span></div>
+   <div class="oak" id="oak"></div>
+  </div>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+ <div class="wrap">
+  <h2>Old World and New World</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th></th><th>Old World (Europe)</th><th>New World (Americas, Australia, NZ, South Africa)</th></tr></thead>
+   <tbody>
+    <tr><td><b>Label leads with</b></td><td>The place: Chablis, Rioja, Sancerre</td><td>The grape in large type, region below: Chardonnay, Sonoma Coast</td></tr>
+    <tr><td><b>Rules</b></td><td>Strict: allowed grapes, yields, ageing, quality levels such as Premier Cru or Reserva</td><td>Fewer rules: more freedom to choose grapes, blend and experiment</td></tr>
+    <tr><td><b>Typical style</b></td><td>Often more restrained, higher acidity, lower alcohol</td><td>Often riper and more fruit-forward, higher alcohol</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="callout" style="margin-top:20px"><b>"Old World is always cooler" doesn't hold.</b> Southern Spain and Sicily are hot, while Marlborough and the Sonoma Coast are cool. Always judge the climate of the actual site.</div>
+  <h3 style="margin-top:28px">Where the regions sit, roughly</h3>
+  <div class="cgrid" id="cgrid"></div>
+  <p class="small muted" style="margin-top:10px">Approximate placings for teaching; vintages and individual sites vary.</p>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap">
+  <h2>Regions you've met so far</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Region</th><th>Country</th><th>Main grapes</th><th>Climate</th><th>Remember</th></tr></thead>
+   <tbody id="regs"></tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Old World labels name the place.</b> Chablis means Chardonnay; Sancerre means Sauvignon Blanc; Rioja means mainly Tempranillo.</li>
+   <li><b>New World labels name the grape</b> first, with the region in smaller type.</li>
+   <li><b>A big area tells you little.</b> "California" covers cool coast and hot inland valleys.</li>
+   <li><b>Smaller areas have stricter rules</b> on grapes and yields, giving more specific wines and usually higher prices.</li>
+   <li><b>Burgundy ladder:</b> Bourgogne → Chablis → Chablis Premier Cru → Chablis Grand Cru.</li>
+   <li><b>Rioja ageing:</b> Crianza (2 years), Reserva (3 years), Gran Reserva (5 years), each with a minimum in oak.</li>
+   <li><b>Longer ageing</b> means fresh fruit fades and dried fruit, vanilla and leather take over.</li>
+   <li><b>Old World isn't always cooler.</b> Judge the vineyard's climate, not the continent.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="module-2.html"><small>Previous</small><b>← 2 Winemaking</b></a>
+ <span class="nx"><small>Next</small><b>5 Tasting (SAT), coming soon</b></span>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K={
+ place:['Place name: Chablis','The most important line. Chablis is a district in northern Burgundy where only Chardonnay is allowed, so this tells you the grape and a cool-climate style: high acidity, light body, lemon and green apple.'],
+ aoc:['Appellation line','A legal guarantee that the wine comes from Chablis Premier Cru and follows its rules on grapes, yields and production.'],
+ prod1:['Producer','The estate (domaine) that made the wine. In Burgundy, the producer matters a lot for quality.'],
+ vin:['Vintage','The year the grapes were harvested. Weather varies from year to year, so vintage matters more in cool, marginal regions.'],
+ abv1:['Alcohol: 12.5%','Moderate alcohol fits a cool climate: less sunshine, less sugar, less alcohol.'],
+ prod2:['Producer brand','In the New World the producer\'s brand is often what sells the wine.'],
+ grape:['Grape first','New World labels lead with the grape, because there are fewer rules tying places to grapes. You know exactly what\'s in the bottle.'],
+ region:['Region in smaller type','Sonoma Coast is a cool, foggy coastal part of California, so this Chardonnay could be quite fresh. "California" alone would tell you far less.'],
+ abv2:['Alcohol: 13.5%','A little higher, hinting at riper grapes from more sunshine, though still fairly moderate for California.']
+};
+const ex=$('explain');
+document.querySelectorAll('.hot').forEach(h=>{
+ const show=()=>{document.querySelectorAll('.hot.sel').forEach(x=>x.classList.remove('sel'));h.classList.add('sel');const k=K[h.dataset.k];ex.innerHTML=`<b>${esc(k[0])}</b><p>${esc(k[1])}</p>`};
+ h.addEventListener('mouseenter',show);h.addEventListener('focus',show);h.addEventListener('click',show);
+});
+
+const F=[['Chablis','France','Chardonnay','always, and only'],['Sancerre','Loire, France','Sauvignon Blanc','high acid, citrus'],['Red Burgundy','Bourgogne Rouge','Pinot Noir','light, red fruit'],['White Burgundy','Bourgogne Blanc','Chardonnay','mostly'],['Rioja','Spain','Tempranillo','often with Garnacha'],['Northern Rhône','France','Syrah','black fruit, pepper'],['Champagne','France','Chardonnay, Pinot Noir, Meunier','traditional method'],['Barolo','Piedmont, Italy','Nebbiolo','high tannin and acid'],['Prosecco','Italy','Glera','tank method']];
+const fl=$('flips');
+fl.innerHTML=F.map(f=>`<button type="button" class="flip" aria-label="${esc(f[0])}: ${esc(f[2])}"><div class="fi"><div class="fa"><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div><div class="fb"><b>${esc(f[2])}</b><small>${esc(f[3])}</small></div></div></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('open')});
+
+const T=[
+ ['Bourgogne','Whole Burgundy region',100,'#c9a24a','Bourgogne','Grapes can come from anywhere in Burgundy. Mostly Chardonnay for whites and Pinot Noir for reds. The broadest rules and the lowest price of the four.'],
+ ['Chablis','One district in the cool north',80,'#a8862f','Chablis','Only Chardonnay from the Chablis district. You now know the grape and a cool-climate style.'],
+ ['Chablis Premier Cru','Named better vineyards',60,'#8f2b45','Chablis Premier Cru','Only from specific vineyards rated as better sites, with stricter limits on yields. Less wine, more concentrated, pricier.'],
+ ['Chablis Grand Cru','Seven top vineyards on one slope',40,'#5a0e24','Chablis Grand Cru','The very top: a handful of the best-placed vineyards. The smallest area, the strictest rules and the highest prices.']
+];
+const py=$('pyr'),tx=$('tierx');
+py.innerHTML=T.map((t,i)=>`<button type="button" class="tier" data-i="${i}" style="width:${t[2]}%;background:${t[3]}">${esc(t[0])}<small>${esc(t[1])}</small></button>`).join('');
+py.addEventListener('click',e=>{const b=e.target.closest('.tier');if(!b)return;py.querySelectorAll('.tier').forEach(x=>x.classList.toggle('sel',x===b));const t=T[+b.dataset.i];tx.innerHTML=`<b>${esc(t[4])}</b><p>${esc(t[5])}</p>`});
+
+const O=[['Crianza',24,12,0,'At least 2 years, 1 in oak. Fresh red and black fruit with some vanilla from the oak.'],['Reserva',36,12,6,'At least 3 years, 1 in oak and 6 months in bottle. More oak character, fruit softening.'],['Gran Reserva',60,24,24,'At least 5 years, 2 in oak and 2 in bottle. Dried fruit, leather and more complexity.']];
+$('oak').innerHTML=O.map(o=>{const tot=60,rest=o[1]-o[2]-o[3];return`<div class="oakrow"><b>${esc(o[0])}</b><div class="track" role="img" aria-label="${o[1]/12} years total"><i class="o" style="width:${o[2]/tot*100}%">${o[2]/12} yr oak</i>${rest?`<i class="x" style="width:${rest/tot*100}%">${rest} mo</i>`:''}${o[3]?`<i class="bo" style="width:${o[3]/tot*100}%">${o[3]>=12?o[3]/12+' yr':o[3]+' mo'} bottle</i>`:''}</div><p>${esc(o[4])}</p></div>`}).join('');
+
+const C=['Cool','Moderate','Warm','Hot'];
+const G={ow:[['Chablis','Champagne','Mosel (Germany)','Sancerre'],['Burgundy','Bordeaux','Northern Rhône'],['Rioja'],['Douro (Port)','Jerez (Sherry)','Sicily']],nw:[['Marlborough','Sonoma Coast'],['Mendoza, thanks to altitude'],['Napa Valley'],['Barossa Valley','California\'s inland valleys']]};
+$('cgrid').innerHTML=`<div class="corner"></div>${C.map(c=>`<div class="h">${c}</div>`).join('')}`+[['ow','Old World'],['nw','New World']].map(([k,n])=>`<div class="rl">${n}</div>${G[k].map((l,i)=>`<div class="cell ${k}-c" data-c="${C[i]}">${l.map(esc).join('<br>')}</div>`).join('')}`).join('');
+
+const RG=[['Chablis','France','Chardonnay','Cool','Never says Chardonnay on the label'],['Burgundy (Bourgogne)','France','Chardonnay, Pinot Noir','Cool to moderate','Premier Cru and Grand Cru vineyards'],['Sancerre (Loire)','France','Sauvignon Blanc','Cool','High acid, citrus, green apple'],['Northern Rhône','France','Syrah','Moderate','Blackberry, plum, black pepper'],['Champagne','France','Chardonnay, Pinot Noir, Meunier','Cool','Traditional method sparkling'],['Mosel and other German regions','Germany','Riesling','Cool','High acid, often off-dry or sweet'],['Rioja','Spain','Tempranillo, Garnacha','Moderate to warm','Crianza, Reserva, Gran Reserva'],['Jerez','Spain','Palomino','Hot','Sherry: fortified after fermentation'],['Douro','Portugal','Several local black grapes','Hot','Port: fortified during fermentation'],['Prosecco','Italy','Glera','Moderate','Tank method sparkling'],['California','USA','Chardonnay, Cabernet Sauvignon','Cool coast to hot inland','The label area is too big to tell you the style'],['Barossa Valley','Australia','Shiraz','Warm to hot','Jammy black fruit, high alcohol'],['Marlborough','New Zealand','Sauvignon Blanc','Cool, sunny, cold nights','Intense passion fruit and gooseberry']];
+$('regs').innerHTML=RG.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('');
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

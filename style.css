@@ -1,0 +1,118 @@
+/* VOICE everyday learning: a calm, confident wine-school lesson
+   IDEA a wine merchant's tasting notebook: claret bands, straw-gold highlights, label lettering
+   PICTURE each module opens on one large working diagram (climate dial, fermentation curve, two labels)
+   COLOUR white or near-black wine ground, claret dominant, straw gold support, vine green accent
+   TYPE Fraunces display + Source Sans 3 text
+   LAYOUT claret title band with module nav, picture panel full width beneath, then text-beside-graphic sections; stack below 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140a0d);
+--ink:light-dark(#22121a,#f4eae7);
+--muted:light-dark(#6b5860,#bca8ac);
+--line:light-dark(#ecdfe2,#3a242b);
+--panel:light-dark(#faf4f4,#1d1015);
+--claret:light-dark(#7d1733,#ee7d99);
+--band:#5a0e24;
+--bandink:#fbeff1;
+--straw:light-dark(#b8870a,#f2c94c);
+--strawfill:#e9b931;
+--strawsoft:light-dark(#fbf0cc,#352a0c);
+--leaf:light-dark(#3a7634,#8bcd7f);
+--leafsoft:light-dark(#e7f2e4,#182a16);
+--redsoft:light-dark(#f8e4e9,#3a131d);
+--display:"Fraunces",Georgia,"Times New Roman",serif;
+--text:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:650;color:var(--claret)}
+h3{font-size:21px;font-weight:650}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--claret)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* top band and navigation */
+.top{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) clamp(28px,4vw,48px)}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:15px;opacity:.9;margin-bottom:14px}
+.brand b{font-family:var(--display);font-size:19px;font-weight:650;letter-spacing:-.01em}
+.mods{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:clamp(22px,3vw,36px);scrollbar-width:thin}
+.mods a,.mods .off{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:var(--bandink);text-decoration:none;font-size:15px;white-space:nowrap;transition:background .2s,border-color .2s}
+.mods a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+.mods a.cur{background:var(--strawfill);border-color:var(--strawfill);color:#2a1a05;font-weight:600}
+.mods .off{opacity:.5;cursor:default}
+.mods .off i{font-style:normal;font-size:12px;border:1px solid currentColor;border-radius:6px;padding:0 5px}
+.mods .n{font-family:var(--display);font-weight:700}
+.top h1{color:#fff;max-width:20ch}
+.top .lede{font-size:19px;max-width:60ch;color:var(--bandink);opacity:.92;margin:0}
+.kicker{font-family:var(--display);font-size:20px;color:var(--strawfill);margin-bottom:6px}
+
+/* panels and grids */
+.stage{background:var(--panel);border-bottom:1px solid var(--line)}
+.two{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two.wide-l{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.two.wide-r{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--claret)}
+.card h3{margin-bottom:.3em}
+.card p{margin:0;font-size:16px}
+.callout{border-left:4px solid var(--straw);background:var(--strawsoft);padding:16px 20px;border-radius:0 12px 12px 0;margin:0 0 1.2em;max-width:68ch}
+.callout b{color:var(--ink)}
+.fix{border-left-color:var(--claret);background:var(--redsoft)}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:var(--text);font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+
+/* controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg button,.btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--text);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.seg button:hover,.btn:hover{border-color:var(--claret)}
+.seg button[aria-pressed=true]{background:var(--claret);border-color:var(--claret);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--straw);outline-offset:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,#7fb7d6,#e9b931,#d9542b)}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:linear-gradient(90deg,#7fb7d6,#e9b931,#d9542b)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--bg);border:4px solid var(--claret)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--claret)}
+
+/* meters */
+.meter{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.meter .bar{height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:8px;background:var(--claret);transition:width .5s ease}
+.meter .v{white-space:nowrap;text-align:right;font-weight:600}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--claret)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--panel)}
+
+/* key points + pager */
+.keys{background:var(--band);color:var(--bandink)}
+.keys h2{color:#fff}
+.keys ul{list-style:none;padding:0;margin:0;display:grid;gap:12px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.keys li{position:relative;padding-left:32px;max-width:60ch}
+.keys li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--strawfill);box-shadow:inset 0 0 0 5px var(--band)}
+.keys b{color:#fff}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px max(5vw,16px) 40px}
+.pager a,.pager span{display:flex;flex-direction:column;min-height:44px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--claret);transform:translateY(-2px)}
+.pager small{color:var(--muted);font-size:14px}
+.pager b{font-family:var(--display);font-size:19px;color:var(--claret)}
+.pager span{opacity:.55}
+.pager .nx{text-align:right;margin-left:auto}
+
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.2em;text-align:start}.stack td:empty{display:none}.stack td::before{content:attr(data-l);float:left;width:6.8em;margin-left:-7.2em;font-weight:700;color:var(--claret)}.meter{grid-template-columns:5.2em minmax(0,1fr) 4.6em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{animation:spin 50s linear infinite}
