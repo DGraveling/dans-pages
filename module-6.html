@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food and wine pairing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.lab{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pick h3{font-size:20px;margin:0 0 8px}
+.pick .seg{margin-bottom:18px}
+.result{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.verdict{font-family:var(--display);font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.1;margin:0 0 4px}
+.verdict.g{color:var(--leaf)}.verdict.w{color:var(--straw)}.verdict.b{color:var(--claret)}
+.pair{font-size:16px;margin:0 0 12px;color:var(--muted)}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rl li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;font-size:16px}
+.rl i{font-style:normal;font-weight:700;width:1.5em;height:1.5em;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;margin-top:.1em}
+.rl .ok i{background:var(--leaf)}.rl .bad i{background:var(--claret)}.rl .nt i{background:var(--muted)}
+.best{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--strawsoft);font-size:15px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card .num{font-family:var(--display);font-size:15px;color:var(--muted)}
+.bind{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.bind{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.bind .fig{min-height:240px;background:var(--panel);border-radius:18px}
+.bind .fig svg rect{stroke:none}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <a href="module-3.html"><b class="n">3</b> Grape varieties</a>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <a href="module-5.html"><b class="n">5</b> Tasting (SAT)</a>
+   <a class="cur" href="module-6.html" aria-current="page"><b class="n">6</b> Food &amp; wine</a>
+   <a href="module-7.html"><b class="n">7</b> Storage &amp; service</a>
+  </nav>
+  <div class="kicker">Module 6</div>
+  <h1>Food &amp; wine pairing</h1>
+  <p class="lede">A good pairing balances weight, tannin, acidity, sweetness and heat, so that neither the food nor the wine is overpowered.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="lab-h">
+ <div class="wrap">
+  <h2 id="lab-h" style="font-size:26px;color:var(--ink)">Pairing lab</h2>
+  <p class="muted" style="margin-bottom:14px">Choose a dish and a wine. The lab checks the pair against the pairing principles and shows which ones help or hurt.</p>
+  <div class="lab">
+   <div class="pick">
+    <h3>Dish</h3>
+    <div class="seg" id="dishes" role="group" aria-label="Dishes"></div>
+    <h3>Wine</h3>
+    <div class="seg" id="wines" role="group" aria-label="Wines"></div>
+   </div>
+   <div class="result" id="res" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Six principles</h2>
+  <div class="cards">
+   <div class="card"><div class="num">1</div><h3>Match weight</h3><p>Light food goes with light wine, rich food with full wine. A big wine drowns delicate fish, and a delicate wine disappears next to a steak.</p></div>
+   <div class="card"><div class="num">2</div><h3>Tannin needs protein and fat</h3><p>Tannin binds to protein. Rich meat gives it something to grip, so the wine tastes softer. With lean food, tannin stays harsh.</p></div>
+   <div class="card"><div class="num">3</div><h3>Match acidity</h3><p>Acidic food makes a low-acid wine taste flat. A high-acid wine works like a squeeze of lemon on fish, or stands up to a tomato sauce.</p></div>
+   <div class="card"><div class="num">4</div><h3>Wine at least as sweet as the food</h3><p>Next to sweet food, a dry wine tastes thinner, sharper and less fruity. Choose a wine at least as sweet as the dessert.</p></div>
+   <div class="card"><div class="num">5</div><h3>Handle heat with care</h3><p>Chilli heat is made worse by alcohol and tannin. Choose low alcohol, low tannin, high acidity, and a touch of sweetness to soothe.</p></div>
+   <div class="card"><div class="num">6</div><h3>Salty and sweet can pair</h3><p>A salty blue cheese like Stilton works with a sweet wine such as Port, a classic contrast. A tannic dry red tends to clash.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap bind">
+  <div>
+   <h2>Why steak softens a tannic red</h2>
+   <p>Tannin feels grippy because it binds to proteins in your saliva, which dries the mouth. When a rare steak puts lots of protein and fat in your mouth, the tannin has plenty to bind to and the grip is spread thinner. The wine tastes smoother and fruitier with each bite.</p>
+   <p>A delicate poached fish adds little richness, so the tannin has less to work against and tastes harsh.</p>
+   <div class="seg" role="group" aria-label="Food"><button type="button" id="b0" aria-pressed="true">Wine alone</button><button type="button" id="b1" aria-pressed="false">With rare steak</button><button type="button" id="b2" aria-pressed="false">With poached fish</button></div>
+   <div class="meter"><span>Grip felt</span><div class="bar"><i id="bm"></i></div><span class="v" id="bv"></span></div>
+  </div>
+  <div><div class="fig" id="bf" role="img" aria-label="Tannin particles in the mouth binding to saliva proteins or to protein from the food."></div><p class="small muted" style="margin:8px 0 0">Dark circles: tannin. Red squares: protein from the food. Purple dots: protein in saliva.</p></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Pairs we worked through</h2>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Dish</th><th>Good choice</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td><b>Rare steak, roast lamb</b></td><td>Cabernet Sauvignon, Barossa Shiraz</td><td>Full body to match, tannin softened by protein and fat</td></tr>
+    <tr><td><b>Poached fish, or grilled sea bass with lemon</b></td><td>Chablis, a cool-climate dry white</td><td>Light body, high acidity like a squeeze of lemon, not overpowering</td></tr>
+    <tr><td><b>Chilli-hot curry</b></td><td>Off-dry German Riesling</td><td>Low alcohol, high acidity, a little sugar to soothe the heat, no tannin</td></tr>
+    <tr><td><b>Lemon tart</b></td><td>A sweet wine with high acidity, such as sweet Riesling</td><td>At least as sweet as the tart, and acidic enough not to taste flat</td></tr>
+    <tr><td><b>Chocolate or sticky toffee pudding</b></td><td>Sweet wine, such as a red Port</td><td>A dry wine would taste thin and sharp</td></tr>
+    <tr><td><b>Stilton</b></td><td>Ruby or tawny Port</td><td>Sweet against salty, with weight to match a rich cheese</td></tr>
+    <tr><td><b>Tomato sauce and meatballs</b></td><td>A medium-bodied red with high acidity and moderate tannin</td><td>Acidity matches the sauce, and there is not enough protein for a very tannic wine</td></tr>
+    <tr><td><b>Roast duck with cherry sauce</b></td><td>Pinot Noir</td><td>Light to medium body, red fruit and high acidity suit a lightly sweet sauce. It should be dry, not stopped early</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two">
+  <div>
+   <h2>Mistakes to avoid</h2>
+   <ul>
+    <li><b>A tannic red with delicate fish:</b> the tannin turns harsh and the wine overpowers the dish.</li>
+    <li><b>A dry white with a sweet dessert:</b> it tastes sharp and hollow.</li>
+    <li><b>A full-bodied white with chilli:</b> body comes from alcohol, which makes the burn worse.</li>
+    <li><b>A low-acid wine with a tart dish:</b> it tastes flat.</li>
+    <li><b>A sweet wine with delicate fish:</b> the sugar dominates the dish.</li>
+   </ul>
+  </div>
+  <div class="callout"><b>Be careful with "sweet and salty".</b> It suits a strong, salty cheese with a rich sweet wine, but that doesn't make sweetness a good partner for delicate, lightly salted fish.</div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Match weight:</b> delicate food with light wine, rich food with fuller wine.</li>
+   <li><b>Tannin and protein:</b> protein and fat soften tannin, so tannic reds suit steak and lamb, not lean fish.</li>
+   <li><b>Match acidity:</b> acidic food needs an acidic wine, or the wine tastes flat.</li>
+   <li><b>Sweet food needs a wine at least as sweet.</b> A dry wine tastes thin and sharp next to dessert.</li>
+   <li><b>Chilli heat:</b> choose low alcohol, low tannin, high acidity and a touch of sweetness. Off-dry German Riesling is a classic.</li>
+   <li><b>Salty blue cheese</b> pairs with a rich sweet wine such as Port.</li>
+   <li><b>Acidity cuts richness</b> and works like a squeeze of lemon on fish.</li>
+   <li><b>Quick check:</b> weight, tannin against protein, acidity, sweetness, then any heat or salt.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="module-5.html"><small>Previous</small><b>← 5 Tasting (SAT)</b></a>
+ <a class="nx" href="module-7.html"><small>Next</small><b>7 Storage &amp; service →</b></a>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const D=[
+{n:'Rare steak',w:3,pf:2,ac:0,sw:0,ht:0,sl:0},
+{n:'Poached white fish',w:1,pf:0,ac:0,sw:0,ht:0,sl:0},
+{n:'Sea bass with lemon',w:1,pf:0,ac:1,sw:0,ht:0,sl:0},
+{n:'Chilli-hot curry',w:2,pf:1,ac:1,sw:0,ht:1,sl:0},
+{n:'Spaghetti, tomato sauce',w:2,pf:1,ac:2,sw:0,ht:0,sl:0},
+{n:'Roast duck, cherry sauce',w:2,pf:2,ac:1,sw:.5,ht:0,sl:0},
+{n:'Stilton',w:3,pf:2,ac:0,sw:0,ht:0,sl:1},
+{n:'Lemon tart',w:2,pf:0,ac:2,sw:2,ht:0,sl:0},
+{n:'Sticky toffee pudding',w:3,pf:0,ac:0,sw:2,ht:0,sl:0}
+];
+const W=[
+{n:'Chablis',b:1,tn:0,ac:3,sw:0,al:1},
+{n:'Marlborough Sauvignon Blanc',b:1.5,tn:0,ac:3,sw:0,al:2},
+{n:'Oaked California Chardonnay',b:2.5,tn:0,ac:1.5,sw:0,al:3},
+{n:'Off-dry German Riesling',b:1,tn:0,ac:3,sw:1,al:1},
+{n:'Sweet dessert wine',b:2,tn:0,ac:3,sw:3,al:2},
+{n:'Pinot Noir',b:1.5,tn:1,ac:3,sw:0,al:2},
+{n:'Rioja Reserva',b:2.5,tn:2,ac:2,sw:0,al:2},
+{n:'Cabernet Sauvignon',b:2.5,tn:3,ac:2,sw:0,al:2},
+{n:'Barossa Shiraz',b:3,tn:2,ac:1.5,sw:0,al:3},
+{n:'Ruby or tawny Port',b:3,tn:1,ac:2,sw:3,al:3}
+];
+let di=0,wi=7;
+const rules=(d,w)=>{
+ const r=[],df=Math.abs(d.w-w.b);
+ if(df<=.5)r.push(['ok','Weight matches: neither overpowers the other.']);
+ else if(df>1)r.push(['bad',w.b>d.w?'The wine is much heavier and will drown the food.':'The wine is much lighter and will disappear next to the food.']);
+ else r.push(['nt','Weight is a little off, but workable.']);
+ if(w.tn>=2){
+  if(d.pf>=2)r.push(['ok','Protein and fat give the tannin something to bind to, so it tastes softer.']);
+  else if(d.pf<=1)r.push(['bad','Little protein or fat, so the tannin stays harsh and drying.']);
+ }
+ if(d.ac>=1){
+  if(w.ac>=d.ac)r.push(['ok','The wine is at least as acidic as the dish, so it stays fresh.']);
+  else r.push(['bad','The dish is more acidic than the wine, which will taste flat.']);
+ }
+ if(d.sw>0){
+  if(w.sw+.5>=d.sw)r.push(['ok',d.sw>=2?'The wine is at least as sweet as the dish.':'A ripe, fruity wine suits a lightly sweet sauce.']);
+  else r.push(['bad','The dish is sweeter than the wine, which will taste thin, sharp and hollow.']);
+ }else if(w.sw>=3&&!d.sl)r.push(['bad','A very sweet wine with a savoury dish: the sugar takes over.']);
+ else if(w.sw>=2&&d.w<=1)r.push(['bad','A sweet wine will dominate a delicate dish.']);
+ if(d.ht){
+  if(w.al>=2.5)r.push(['bad','High alcohol makes chilli heat feel worse.']);
+  else if(w.al<=1.5)r.push(['ok','Low alcohol keeps the burn down.']);
+  if(w.tn>=2)r.push(['bad','Tannin dries the mouth when it needs moisture to cope with the heat.']);
+  if(w.sw>=1&&w.sw<=2)r.push(['ok','A touch of sweetness soothes the heat.']);
+ }
+ if(d.sl){
+  if(w.sw>=2)r.push(['ok','Sweet against salty is a classic contrast.']);
+  else if(w.tn>=2)r.push(['bad','Tannin tends to clash with salty blue cheese.']);
+ }
+ return r;
+};
+const score=r=>r.filter(x=>x[0]==='ok').length-2*r.filter(x=>x[0]==='bad').length;
+const verdict=r=>{const o=r.filter(x=>x[0]==='ok').length,b=r.filter(x=>x[0]==='bad').length;return b>=2?['Clash','b']:b===1?['Risky','b']:o>=2?['Great match','g']:['Works','w']};
+const dEl=$('dishes'),wEl=$('wines'),res=$('res');
+const render=()=>{
+ dEl.innerHTML=D.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===di}">${esc(d.n)}</button>`).join('');
+ wEl.innerHTML=W.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===wi}">${esc(w.n)}</button>`).join('');
+ const d=D[di],w=W[wi],r=rules(d,w),v=verdict(r);
+ const best=W.map(x=>[x,score(rules(d,x))]).sort((a,b)=>b[1]-a[1]);
+ const top=best.filter(x=>x[1]===best[0][1]).slice(0,3).map(x=>x[0].n);
+ res.innerHTML=`<p class="verdict ${v[1]}">${v[0]}</p><p class="pair">${esc(d.n)} with ${esc(w.n)}</p><ul class="rl">${r.map(x=>`<li class="${x[0]}"><i>${x[0]==='ok'?'✓':x[0]==='bad'?'✕':'~'}</i><span>${esc(x[1])}</span></li>`).join('')}</ul><div class="best"><b>Best in this lab for ${esc(d.n.toLowerCase())}:</b> ${top.map(esc).join(', ')}</div>`;
+};
+dEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){di=+b.dataset.i;render()}});
+wEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){wi=+b.dataset.i;render()}});
+render();
+
+/* tannin binding */
+let bs=0;const bf=$('bf');
+const GR=[88,45,92],GT=['High','Softer','Very high'];
+const rnd=(()=>{let s=7;return()=>(s=s*16807%2147483647)/2147483647})();
+const pts=Array.from({length:14},()=>[rnd(),rnd()]);
+const drawB=()=>{
+ const W=bf.clientWidth,H=bf.clientHeight,pad=24;
+ let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad-18}" rx="20" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>`;
+ pts.forEach((p,i)=>{
+  const x=pad+16+p[0]*(W-2*pad-32),y=pad+16+p[1]*(H-2*pad-66);
+  const food=bs===1&&i%2===0;
+  if(food&&bs===1){s+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="#c24a4a"/>`;s+=`<circle cx="${x+16}" cy="${y-6}" r="7" fill="#6e1a39"/><line x1="${x+9}" y1="${y-3}" x2="${x+10}" y2="${y-3}" stroke="#6e1a39" stroke-width="3"/>`}
+  else s+=`<circle cx="${x}" cy="${y}" r="7" fill="#4a1d63" opacity=".85"/>`;
+ });
+ s+='</svg>';
+ bf.innerHTML=s;
+};
+const outB=()=>{
+ [0,1,2].forEach(i=>$('b'+i).setAttribute('aria-pressed',i===bs));
+ $('bm').style.width=GR[bs]+'%';$('bv').textContent=GT[bs];drawB();
+};
+[0,1,2].forEach(i=>$('b'+i).addEventListener('click',()=>{bs=i;outB()}));
+new ResizeObserver(drawB).observe(bf);
+outB();
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

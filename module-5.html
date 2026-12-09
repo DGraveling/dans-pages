@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasting (SAT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sh{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+.sr{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
+.sr:first-child{border-top:0}
+@media(min-width:760px){.sr{grid-template-columns:9em minmax(0,1fr);gap:20px}}
+.sr h3{font-size:20px;margin:0;color:var(--claret)}
+.sr h3 small{display:block;font:400 14px var(--text);color:var(--muted)}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 12px;margin:0}
+.kv dt{font-weight:700;color:var(--muted);font-size:15px}.kv dd{margin:0}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+.qv{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;background:var(--claret);color:var(--bg)}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0}
+.swatches button{min-height:64px;border:0;border-radius:10px;cursor:pointer;font:600 13px var(--text);color:#1b1010;display:flex;align-items:flex-end;justify-content:center;padding:6px 2px;transition:transform .2s}
+.swatches button:hover,.swatches button:focus-visible{transform:translateY(-3px)}
+.swatches.dark button{color:#fff}
+.sw-note{font-size:15px;min-height:3em;margin:6px 0 0}
+.flips{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));margin-top:16px}
+.flip{perspective:800px;min-height:150px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:center}
+.fi{position:relative;height:100%;min-height:150px;transition:transform .6s;transform-style:preserve-3d}
+.flip:hover .fi,.flip:focus-visible .fi,.flip.open .fi{transform:rotateY(180deg)}
+.fa,.fbk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-content:center;padding:12px;gap:4px}
+.fa{background:var(--panel);border:1px solid var(--line)}
+.fa b{font-family:var(--display);font-size:21px}
+.fa small{font-size:14px;color:var(--muted)}
+.fbk{background:var(--claret);color:var(--bg);transform:rotateY(180deg);font-size:15px}
+.ind{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;align-items:center;margin:8px 0}
+.ind .seg{margin:0}
+.ladders{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rung2{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:15px;margin-bottom:6px}
+.rung2 b{display:block}
+.layers{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.layer{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.layer h3{font-size:20px;margin-bottom:4px}.layer p{font-size:15px;margin:0}
+.P{background:var(--leafsoft)}.S{background:var(--strawsoft)}.T{background:var(--redsoft)}
+@media(max-width:600px){.ind{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:6.4em minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <a href="module-3.html"><b class="n">3</b> Grape varieties</a>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <a class="cur" href="module-5.html" aria-current="page"><b class="n">5</b> Tasting (SAT)</a>
+   <a href="module-6.html"><b class="n">6</b> Food &amp; wine</a>
+   <a href="module-7.html"><b class="n">7</b> Storage &amp; service</a>
+  </nav>
+  <div class="kicker">Module 5</div>
+  <h1>Tasting (SAT)</h1>
+  <p class="lede">Every wine gets the same four steps: appearance, nose, palate, then conclusions. That makes wines comparable and your notes useful.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="sh-h">
+ <div class="wrap">
+  <h2 id="sh-h" style="font-size:26px;color:var(--ink)">One wine, four steps</h2>
+  <p class="muted" style="margin-bottom:10px">Pick a wine to see its tasting note, filled in the way WSET asks.</p>
+  <div class="seg" id="pre" role="group" aria-label="Choose a wine"></div>
+  <div class="sheet" id="sheet" aria-live="polite"></div>
+  <p class="small muted" style="margin:10px 0 0">Notes describe typical styles for teaching and will vary by producer and vintage.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two wide-r">
+  <div>
+   <h2>The Systematic Approach to Tasting</h2>
+   <p>The SAT gives every wine the same four steps, so you can compare wines fairly and describe them in a way anyone can follow.</p>
+   <ol class="steps2" style="padding-left:1.2em">
+    <li><b>Appearance:</b> clarity, intensity and colour.</li>
+    <li><b>Nose:</b> condition, intensity, aroma characteristics, development.</li>
+    <li><b>Palate:</b> sweetness, acidity, tannin, alcohol, body, flavour intensity, flavour characteristics, finish.</li>
+    <li><b>Conclusions:</b> quality, judged on four indicators.</li>
+   </ol>
+   <div class="callout"><b>Order on the palate:</b> sweetness, acidity, tannin (reds), alcohol, body, flavour intensity, flavour characteristics, then finish after you swallow.</div>
+  </div>
+  <div>
+   <h3>Colour tells you about age and grape</h3>
+   <p class="small muted">Tap a swatch.</p>
+   <div class="swatches" id="sw1" role="group" aria-label="White wine colours"></div>
+   <div class="swatches dark" id="sw2" role="group" aria-label="Red wine colours"></div>
+   <p class="sw-note" id="swn" aria-live="polite">White wines deepen with age. Red wines turn paler and more orange-brown.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap">
+  <h2>How to test each part of the palate</h2>
+  <p>Hover over or tap a card to flip it and see the test you can do in your own mouth.</p>
+  <div class="flips" id="fl"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Describing the nose and flavours</h2>
+  <div class="layers">
+   <div class="layer P"><h3>Primary</h3><p>From the grape and fermentation: fruit and flowers. Blackberry, lemon, violet.</p></div>
+   <div class="layer S"><h3>Secondary</h3><p>From winemaking: vanilla and toast (oak), butter (malolactic), bread and biscuit (lees).</p></div>
+   <div class="layer T"><h3>Tertiary</h3><p>From ageing: dried fig, leather, mushroom, tobacco.</p></div>
+  </div>
+  <h3 style="margin-top:26px">The ripeness ladder, from Module 1</h3>
+  <div class="ladders">
+   <div><p class="small muted">White wines, least to most ripe</p>
+    <div class="rung2"><b>Citrus</b>lemon, lime, grapefruit</div>
+    <div class="rung2"><b>Green fruit</b>green apple, pear, gooseberry</div>
+    <div class="rung2"><b>Stone fruit</b>peach, apricot, nectarine</div>
+    <div class="rung2"><b>Tropical fruit</b>pineapple, mango, passion fruit, banana, melon</div></div>
+   <div><p class="small muted">Red wines, least to most ripe</p>
+    <div class="rung2"><b>Red fruit</b>redcurrant, cranberry, raspberry, strawberry, red cherry</div>
+    <div class="rung2"><b>Black fruit</b>blackcurrant, blackberry, black cherry, plum</div>
+    <div class="rung2"><b>Jammy or baked fruit</b>jam, stewed and baked black fruit</div></div>
+  </div>
+  <p style="margin-top:14px">Cool climates sit near the bottom of each ladder, warm climates near the top. Describing flavours this way tells you about the climate as well.</p>
+ </div>
+</section>
+
+<section class="band stage" aria-labelledby="qc-h">
+ <div class="wrap two">
+  <div>
+   <h2 id="qc-h">Judging quality</h2>
+   <p>You can't judge quality from one feature. High acidity or big body is only a style. <b>Balance</b> means the parts are in harmony, so a high-acid wine is balanced when something offsets it, such as sweetness in a Riesling.</p>
+   <p>WSET uses four indicators together:</p>
+   <ul>
+    <li><b>Balance:</b> nothing sticks out.</li>
+    <li><b>Length:</b> how long the flavour lasts after you swallow.</li>
+    <li><b>Intensity:</b> how concentrated the flavours are. Lower yields concentrate flavour.</li>
+    <li><b>Complexity:</b> several layers, not one note.</li>
+   </ul>
+   <p>The quality scale runs <b>poor, acceptable, good, very good, outstanding</b>.</p>
+  </div>
+  <div class="sheet" style="padding:20px">
+   <h3 style="margin-top:0">Try the four indicators</h3>
+   <div id="ind"></div>
+   <p style="margin:14px 0 6px">Quality guide: <span class="qv" id="ql"></span></p>
+   <p class="small" id="qn" style="margin:0"></p>
+   <p class="small muted" style="margin:8px 0 0">A rule of thumb for practice, not an official scoring system.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Four steps:</b> appearance, nose, palate, conclusions.</li>
+   <li><b>Palate order:</b> sweetness, acidity, tannin, alcohol, body, flavour intensity, flavour characteristics, finish.</li>
+   <li><b>Body</b> is how the wine feels, from water-like to milk-like. Alcohol is the main driver.</li>
+   <li><b>Acidity</b> makes your mouth water. <b>Tannin</b> grips the gums. <b>Alcohol</b> feels warm in the throat.</li>
+   <li><b>Primary</b> aromas are from the grape, <b>secondary</b> from winemaking, <b>tertiary</b> from age.</li>
+   <li><b>Cool climates</b> show citrus, green fruit and red fruit. <b>Warm climates</b> show stone, tropical and black or jammy fruit.</li>
+   <li><b>Quality uses four indicators:</b> balance, length, intensity and complexity.</li>
+   <li><b>A wine with good balance, medium length and intensity, and low complexity is "good".</b> To move up, it needs more length, intensity and complexity.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="module-4.html"><small>Previous</small><b>← 4 Regions &amp; labels</b></a>
+ <a class="nx" href="module-6.html"><small>Next</small><b>6 Food &amp; wine →</b></a>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const L5=['','Low','Medium-','Medium','Medium+','High'];
+const P=[
+{n:'Young Chablis',a:['Clear','Pale','Lemon'],nz:['Clean','Medium+','Lemon, green apple','Youthful'],p:[['Sweetness','Dry',0],['Acidity','High',5],['Tannin','None',0],['Alcohol','Medium-',2],['Body','Light to medium',2],['Flavour intensity','Medium+',4]],fl:'Lemon, green apple',fin:'Medium+',q:['Good to very good','Balanced','Medium+','Medium+','Medium']},
+{n:'Marlborough Sauvignon Blanc',a:['Clear','Pale','Lemon-green'],nz:['Clean','Pronounced','Gooseberry, passion fruit','Youthful'],p:[['Sweetness','Dry',0],['Acidity','High',5],['Tannin','None',0],['Alcohol','Medium+',3],['Body','Light to medium',2],['Flavour intensity','Pronounced',5]],fl:'Gooseberry, passion fruit',fin:'Medium+',q:['Good to very good','Balanced','Medium+','High','Medium']},
+{n:'Aged red Burgundy',a:['Clear','Pale','Ruby to garnet'],nz:['Clean','Medium+','Red cherry, strawberry, then mushroom (tertiary)','Developing'],p:[['Sweetness','Dry',0],['Acidity','High',5],['Tannin','Low',1],['Alcohol','Medium',3],['Body','Light to medium',2],['Flavour intensity','Medium+',4]],fl:'Cherry, raspberry, mushroom',fin:'Long',q:['Very good','Balanced','Long','Medium+','High']},
+{n:'Barossa Shiraz',a:['Clear','Deep','Deep ruby to purple'],nz:['Clean','Pronounced','Blackberry, jam, baked fruit, vanilla','Youthful'],p:[['Sweetness','Dry',0],['Acidity','Medium',3],['Tannin','Medium+',4],['Alcohol','High',5],['Body','Full',5],['Flavour intensity','Pronounced',5]],fl:'Jammy blackberry, baked fruit',fin:'Long',q:['Good to very good','Balanced (high alcohol is offset by ripe fruit)','Long','High','Medium']},
+{n:'Rioja Gran Reserva',a:['Clear','Medium','Ruby to garnet'],nz:['Clean','Medium+','Dried black fruit, vanilla, leather','Fully developed'],p:[['Sweetness','Dry',0],['Acidity','Medium+',4],['Tannin','Medium+',4],['Alcohol','Medium+',4],['Body','Medium+',4],['Flavour intensity','Medium+',4]],fl:'Dried fruit, vanilla, leather',fin:'Long',q:['Very good','Balanced','Long','Medium+','High']},
+{n:'German Riesling (off-dry)',a:['Clear','Pale','Lemon'],nz:['Clean','Medium+','Citrus, green apple','Youthful'],p:[['Sweetness','Off-dry',1],['Acidity','High',5],['Tannin','None',0],['Alcohol','Low',1],['Body','Light',1],['Flavour intensity','Medium+',4]],fl:'Citrus, green apple',fin:'Medium',q:['Good','Balanced (sweetness offsets acidity)','Medium','Medium','Medium-']}
+];
+let cp=0;
+const sheet=$('sheet');
+const draw=()=>{
+ const w=P[cp];
+ sheet.innerHTML=`<div class="sh">
+ <div class="sr"><h3>Appearance</h3><dl class="kv"><dt>Clarity</dt><dd>${esc(w.a[0])}</dd><dt>Intensity</dt><dd>${esc(w.a[1])}</dd><dt>Colour</dt><dd>${esc(w.a[2])}</dd></dl></div>
+ <div class="sr"><h3>Nose</h3><dl class="kv"><dt>Condition</dt><dd>${esc(w.nz[0])}</dd><dt>Intensity</dt><dd>${esc(w.nz[1])}</dd><dt>Aromas</dt><dd>${esc(w.nz[2])}</dd><dt>Development</dt><dd>${esc(w.nz[3])}</dd></dl></div>
+ <div class="sr"><h3>Palate</h3><div>${w.p.map(r=>`<div class="meter"><span>${esc(r[0])}</span><div class="bar"><i style="width:${Math.max(r[2],.12)/5*100}%"></i></div><span class="v" style="min-width:6em">${esc(r[1])}</span></div>`).join('')}<dl class="kv" style="margin-top:8px"><dt>Flavours</dt><dd>${esc(w.fl)}</dd><dt>Finish</dt><dd>${esc(w.fin)}</dd></dl></div></div>
+ <div class="sr"><h3>Conclusion</h3><dl class="kv"><dt>Quality</dt><dd><span class="qv">${esc(w.q[0])}</span></dd><dt>Balance</dt><dd>${esc(w.q[1])}</dd><dt>Length</dt><dd>${esc(w.q[2])}</dd><dt>Intensity</dt><dd>${esc(w.q[3])}</dd><dt>Complexity</dt><dd>${esc(w.q[4])}</dd></dl></div></div>`;
+ document.querySelectorAll('#pre button').forEach((b,i)=>b.setAttribute('aria-pressed',i===cp));
+};
+$('pre').innerHTML=P.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(w.n)}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cp=+b.dataset.i;draw()});
+draw();
+
+/* colours */
+const WC=[['Lemon-green','#e4e68a','Young, cool-climate whites are often lemon-green or pale lemon.'],['Lemon','#efe48a','A typical young white.'],['Gold','#e3b843','Deeper gold suggests age, oak or ripe fruit.'],['Amber','#c78a2a','Strong age or a sweet, concentrated wine.'],['Brown','#7b4a22','Very old, or oxidised.']];
+const RC=[['Purple','#4a1d63','Very young, with high colour.'],['Ruby','#9a1535','A young to middle-aged red.'],['Garnet','#8a2a28','A red developing with age, turning orange at the rim.'],['Tawny','#a85a2a','Old, or a deliberately aged wine such as tawny Port.'],['Brown','#5c3320','Very old.']];
+const sw=(id,arr)=>{$(id).innerHTML=arr.map((c,i)=>`<button type="button" style="background:${c[1]}" data-n="${esc(c[2])}" aria-label="${esc(c[0]+': '+c[2])}">${esc(c[0])}</button>`).join('')};
+sw('sw1',WC);sw('sw2',RC);
+document.addEventListener('click',e=>{const b=e.target.closest('.swatches button');if(b)$('swn').textContent=b.getAttribute('aria-label')});
+
+/* palate tests */
+const T=[['Sweetness','Taste','Dry, off-dry, medium or sweet. Sugar is what is left after fermentation.'],['Acidity','Mouth-watering','How much your mouth waters after you swallow. A lemon has high acidity.'],['Tannin','Grip','A drying, grippy feel on gums and teeth, like strong black tea. Reds only.'],['Alcohol','Warmth','A warm, burning feel in the throat. Breathe in over the wine to sense it.'],['Body','Weight','Water-like is light, milk-like is full. Alcohol is the main driver.'],['Flavour intensity','Strength','How loud the flavours are, from light to pronounced.'],['Finish','Length','How long flavours last after swallowing. Several seconds is a good sign.']];
+const fl=$('fl');
+fl.innerHTML=T.map(t=>`<button type="button" class="flip" aria-label="${esc(t[0]+': '+t[2])}"><div class="fi"><div class="fa"><b>${esc(t[0])}</b><small>${esc(t[1])}</small></div><div class="fbk">${esc(t[2])}</div></div></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('open')});
+
+/* quality guide */
+const IND=[['bal','Balance'],['len','Length'],['int','Intensity'],['cx','Complexity']],LV=['Low','Medium','High'];
+const q={bal:2,len:1,int:1,cx:0};
+const qd=()=>{
+ $('ind').innerHTML=IND.map(i=>`<div class="ind"><span>${i[1]}</span><div class="seg" role="group" aria-label="${i[1]}">${LV.map((l,v)=>`<button type="button" data-k="${i[0]}" data-v="${v}" aria-pressed="${q[i[0]]===v}">${l}</button>`).join('')}</div></div>`).join('');
+ const s=q.bal+q.len+q.int+q.cx;
+ let lv=s<=2?'Acceptable':s<=4?'Good':s<=6?'Very good':'Outstanding';
+ if(q.bal===0)lv='Acceptable at best';
+ $('ql').textContent=lv;
+ const lows=IND.filter(i=>q[i[0]]<2).map(i=>i[1].toLowerCase());
+ $('qn').textContent=q.bal===0?'A wine out of balance cannot rate higher, whatever else it offers.':lows.length?'To move up, raise: '+lows.join(', ')+'.':'All four indicators are high.';
+};
+$('ind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q[b.dataset.k]=+b.dataset.v;qd()});
+qd();
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

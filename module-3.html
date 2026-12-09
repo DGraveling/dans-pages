@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grape varieties</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.exg{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.exg{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.gb{min-height:60px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 16px var(--text);cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:left;transition:border-color .2s,transform .2s,background .2s}
+.gb:hover{border-color:var(--claret);transform:translateY(-2px)}
+.gb[aria-pressed=true]{border-color:var(--claret);background:var(--redsoft)}
+.gb i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
+.gp{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gp h3{font-size:30px;margin:0 0 4px}
+.tg{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.tg.w{background:var(--strawsoft)}.tg.r{background:var(--redsoft);color:var(--claret)}
+.gp dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;margin:14px 0 0}
+.gp dt{font-weight:700;color:var(--claret)}.gp dd{margin:0}
+.demo{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.demo{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.demo .fig{min-height:260px;background:var(--panel);border-radius:18px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.q p{margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--claret)}
+.opt.ok{background:var(--leafsoft);border-color:var(--leaf)}.opt.no{background:var(--redsoft);border-color:var(--claret)}
+.q .fb{margin:10px 0 0;font-size:15px}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <a class="cur" href="module-3.html" aria-current="page"><b class="n">3</b> Grape varieties</a>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <a href="module-5.html"><b class="n">5</b> Tasting (SAT)</a>
+   <a href="module-6.html"><b class="n">6</b> Food &amp; wine</a>
+   <a href="module-7.html"><b class="n">7</b> Storage &amp; service</a>
+  </nav>
+  <div class="kicker">Module 3</div>
+  <h1>Grape varieties</h1>
+  <p class="lede">Each grape has its own starting character. Climate and the winemaker then push it up or down the ripeness ladder.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="ex-h">
+ <div class="wrap">
+  <h2 id="ex-h" style="font-size:26px;color:var(--ink)">Grape explorer</h2>
+  <div class="seg" role="group" aria-label="Filter by colour"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="w" aria-pressed="false">White</button><button type="button" data-f="r" aria-pressed="false">Red</button></div>
+  <div class="exg">
+   <div class="gl" id="gl"></div>
+   <div class="gp" id="gp" aria-live="polite"></div>
+  </div>
+  <p class="small muted" style="margin:12px 0 0">Meters show typical styles on a rough five-step scale. Climate, yield and winemaking move any grape up or down.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>The grape sets the starting point</h2>
+   <p>Each grape has a typical character: how acidic it is, how aromatic it is, and for reds how much colour and tannin it carries. <b>Climate then moves it along the ripeness ladder</b> from Module 1. A cool Chardonnay tastes of lemon and green apple, and a warm one of peach and pineapple, but it is still Chardonnay.</p>
+   <p>Winemaking can then add flavours on top: oak gives vanilla, and malolactic conversion gives butter (Module 2). That is why Chardonnay is called a blank canvas.</p>
+   <p>To place a wine, ask three questions in order. <b>Which grape?</b> <b>How warm was the site?</b> <b>What did the winemaker do?</b></p>
+  </div>
+  <div class="callout"><b>Don't assume colour tells you tannin.</b> Pinot Noir is pale and low in tannin, which fits its thin skin. Nebbiolo is also pale, yet it is very high in tannin and acidity. Check the structure of the wine, not just its colour.</div>
+ </div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+ <div class="wrap">
+  <h2>Skins decide colour and tannin</h2>
+  <div class="demo">
+   <div>
+    <p>A red wine gets its colour and tannin from the skins, so thicker skins and longer skin contact give a deeper, grippier wine. Drag to compare.</p>
+    <label for="sk" class="small muted" style="display:block">Skin thickness</label>
+    <input type="range" id="sk" min="0" max="100" step="1" value="15" aria-valuetext="Thin">
+    <div aria-hidden="true" class="small muted" style="display:flex;justify-content:space-between"><span>Thin</span><span>Thick</span></div>
+    <div class="meter"><span>Colour</span><div class="bar"><i id="skc"></i></div><span class="v" id="skcv"></span></div>
+    <div class="meter"><span>Tannin</span><div class="bar"><i id="skt"></i></div><span class="v" id="sktv"></span></div>
+    <p id="skx" style="margin-top:10px"></p>
+   </div>
+   <div class="fig" id="skf" role="img" aria-label="A grape in cross-section: the skin ring gets thicker and the juice darker as the slider moves."></div>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap">
+  <h2>Also on your list</h2>
+  <p>These came up in your first answers. Check where each grows and what it does.</p>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Grape</th><th>Colour</th><th>Where you met it</th><th>Worth knowing</th></tr></thead>
+   <tbody>
+    <tr><td><b>Pinot Grigio</b></td><td>White</td><td>Italy</td><td>Usually light, dry and simple, with citrus and green apple</td></tr>
+    <tr><td><b>Verdejo</b></td><td>White</td><td>Spain</td><td>A dry, aromatic Spanish white</td></tr>
+    <tr><td><b>Glera</b></td><td>White</td><td>Italy</td><td>The grape of Prosecco, made by the tank method</td></tr>
+    <tr><td><b>Cabernet Franc</b></td><td>Black</td><td>France (including the Loire)</td><td>Often blended, or made alone in cooler areas</td></tr>
+    <tr><td><b>Petit Verdot</b></td><td>Black</td><td>France</td><td>Mostly a small part of Bordeaux-style blends</td></tr>
+    <tr><td><b>Carignan</b></td><td>Black</td><td>France</td><td>Grown in warm southern France</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Name that grape</h2>
+  <p class="muted">Try each one before looking at the answers. Pick the best grape and region.</p>
+  <div id="qz"></div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Ask three questions:</b> which grape, how warm was the site, and what did the winemaker do.</li>
+   <li><b>Pinot Noir:</b> thin skin, pale, light, low tannin, high acidity, red fruit. Burgundy, England, Australia.</li>
+   <li><b>Cabernet Sauvignon:</b> thick skin, deep colour, high tannin, full body, blackcurrant and blackberry. France, Argentina, Australia, USA.</li>
+   <li><b>Syrah / Shiraz:</b> thick skin. Cool northern Rhône gives blackberry, plum and black pepper. Warm Barossa gives jammy, baked black fruit and high alcohol.</li>
+   <li><b>Tempranillo:</b> Spain's main black grape. In Rioja it shows dark fruit, plus vanilla and leather with age.</li>
+   <li><b>Chardonnay:</b> a blank canvas. Chablis is cool, high acid and lemony. California and Australia are warmer, with peach and tropical fruit.</li>
+   <li><b>Sauvignon Blanc:</b> high acid and aromatic. Sancerre is citrus and green apple. Marlborough is gooseberry and passion fruit, with cold nights keeping acidity high.</li>
+   <li><b>Riesling:</b> cool-climate Germany, high acid, light body, low alcohol, dry to sweet.</li>
+   <li><b>Nebbiolo</b> (Piedmont): pale yet high in tannin and acid, the exception to the colour rule.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="module-2.html"><small>Previous</small><b>← 2 Winemaking</b></a>
+ <a class="nx" href="module-4.html"><small>Next</small><b>4 Regions &amp; labels →</b></a>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const V=[
+{id:'ch',n:'Chardonnay',c:'w',col:'#e6cf72',b:3,a:3,t:0,fl:'Cool: lemon, green apple. Warm: peach, pineapple, mango. Oak adds vanilla and toast, malolactic adds butter.',rg:'Chablis and Burgundy (France), California, Australia',nt:'Changes more with climate and winemaking than most grapes. Chablis is always Chardonnay.'},
+{id:'sb',n:'Sauvignon Blanc',c:'w',col:'#c7d36a',b:2,a:5,t:0,fl:'Sancerre: lemon, grapefruit, green apple. Marlborough: gooseberry and passion fruit, very intense.',rg:'Sancerre (Loire, France), Marlborough (New Zealand)',nt:'Marlborough has sunny days and cold nights, so it is ripe but still very high in acidity.'},
+{id:'ri',n:'Riesling',c:'w',col:'#d9dd7a',b:1,a:5,t:0,fl:'Citrus and green apple, with peach in riper styles.',rg:'Germany',nt:'Light, low in alcohol and high in acid. Often off-dry or sweet, because the winemaker stops fermentation early. The acidity balances the sugar.'},
+{id:'pg',n:'Pinot Grigio',c:'w',col:'#e9dc9a',b:2,a:3,t:0,fl:'Citrus and green apple.',rg:'Italy',nt:'Usually a light, simple, dry wine.'},
+{id:'pn',n:'Pinot Noir',c:'r',col:'#a8325a',b:2,a:4,t:2,co:2,fl:'Strawberry, raspberry, red cherry. Mushroom with age.',rg:'Burgundy (France), England, Australia',nt:'Thin skin gives a pale, light wine with low tannin. It does best in cool climates.'},
+{id:'cs',n:'Cabernet Sauvignon',c:'r',col:'#4a1030',b:5,a:4,t:5,co:5,fl:'Blackcurrant and blackberry. Oak adds vanilla.',rg:'France, Argentina, Australia, USA',nt:'Thick skin gives deep colour and high tannin. Rich, fatty meat softens the tannin.'},
+{id:'sy',n:'Syrah / Shiraz',c:'r',col:'#3a0c34',b:4,a:3,t:4,co:5,fl:'Cool: blackberry, plum, black pepper. Warm: jammy, baked black fruit.',rg:'Northern Rhône (France), Barossa Valley (Australia)',nt:'Same grape, two names. The climate changes the fruit from fresh to jammy and raises the alcohol.'},
+{id:'te',n:'Tempranillo',c:'r',col:'#5d1330',b:4,a:3,t:4,co:4,fl:'Dark fruit when young. Vanilla from oak, then dried fruit and leather with age.',rg:'Rioja (Spain)',nt:'Rioja ageing terms (Crianza, Reserva, Gran Reserva) set minimum time in oak and bottle.'},
+{id:'gr',n:'Grenache / Garnacha',c:'r',col:'#a02a45',b:4,a:2,t:3,co:3,fl:'Red fruit, ripe and soft.',rg:'France, Spain (as Garnacha), Australia',nt:'Likes warmth. Often high in alcohol with softer acidity.'},
+{id:'ne',n:'Nebbiolo',c:'r',col:'#b5524a',b:4,a:5,t:5,co:2,fl:'Red fruit with high tannin and acidity.',rg:'Piedmont (Italy)',nt:'Pale in colour yet very tannic and acidic. The exception to "pale means soft".'}
+];
+const BL=['','Light','Medium-','Medium','Medium+','Full'],AL=['','Low','Medium-','Medium','Medium+','High'],TL=['None','Low','Medium-','Medium','Medium+','High'],CL=['','Pale','Medium-','Medium','Medium+','Deep'];
+let flt='all',cur='ch';
+const gl=$('gl'),gp=$('gp');
+const meter=(l,v,t)=>`<div class="meter"><span>${l}</span><div class="bar"><i style="width:${Math.max(v,0)/5*100}%"></i></div><span class="v">${t[Math.round(v)]}</span></div>`;
+const renderP=()=>{
+ const g=V.find(x=>x.id===cur);
+ gp.innerHTML=`<span class="tg ${g.c}">${g.c==='w'?'White grape':'Black grape'}</span><h3>${esc(g.n)}</h3>${meter('Body',g.b,BL)}${meter('Acidity',g.a,AL)}${meter('Tannin',g.t,TL)}${g.c==='r'?meter('Colour',g.co,CL):''}<dl><dt>Flavours</dt><dd>${esc(g.fl)}</dd><dt>Regions</dt><dd>${esc(g.rg)}</dd><dt>Remember</dt><dd>${esc(g.nt)}</dd></dl>`;
+};
+const renderL=()=>{
+ gl.innerHTML=V.filter(g=>flt==='all'||g.c===flt).map(g=>`<button type="button" class="gb" data-id="${g.id}" aria-pressed="${g.id===cur}"><i style="--c:${g.col}"></i>${esc(g.n)}</button>`).join('');
+};
+gl.addEventListener('click',e=>{const b=e.target.closest('.gb');if(!b)return;cur=b.dataset.id;renderL();renderP()});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{flt=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(flt!=='all'&&V.find(x=>x.id===cur).c!==flt)cur=V.find(x=>x.c===flt).id;renderL();renderP()}));
+renderL();renderP();
+
+/* skin slider */
+const sk=$('sk'),skf=$('skf');
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+const rgb=a=>`rgb(${a.join(',')})`;
+const drawSk=()=>{
+ const v=+sk.value/100,W=skf.clientWidth,H=skf.clientHeight,R=Math.min(W,H)*.36,cx=W/2,cy=H/2;
+ const th=4+v*R*.26,skin=rgb(mix([196,120,150],[34,6,38],v)),juice=rgb(mix([226,170,190],[60,8,40],v));
+ skf.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><circle cx="${cx+8}" cy="${cy+10}" r="${R}" fill="#000" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${skin}"/><circle cx="${cx}" cy="${cy}" r="${R-th}" fill="${juice}"/><ellipse cx="${cx-R*.1}" cy="${cy}" rx="${R*.07}" ry="${R*.13}" fill="#e8d9a8" opacity=".85"/><ellipse cx="${cx+R*.14}" cy="${cy+R*.1}" rx="${R*.06}" ry="${R*.12}" fill="#e8d9a8" opacity=".85" transform="rotate(30 ${cx+R*.14} ${cy+R*.1})"/><circle cx="${cx-R*.45}" cy="${cy-R*.45}" r="${R*.1}" fill="#fff" opacity=".3"/><text x="${cx}" y="${H-14}" text-anchor="middle">Skin ring thickness</text></svg>`;
+};
+const outSk=()=>{
+ const v=+sk.value;
+ const lab=v<34?'Thin':v<67?'Medium':'Thick';
+ sk.setAttribute('aria-valuetext',lab);
+ const c=1+Math.round(v/100*4),t=Math.round(v/100*5);
+ $('skc').style.width=(8+v*.92)+'%';$('skcv').textContent=CL[Math.min(5,c)];
+ $('skt').style.width=(6+v*.94)+'%';$('sktv').textContent=TL[Math.min(5,t)];
+ $('skx').textContent=v<34?'Thin skins, like Pinot Noir: pale, light, low in tannin.':v<67?'In the middle, like Tempranillo or Grenache: medium colour and tannin.':'Thick skins, like Cabernet Sauvignon and Syrah: deep colour, high tannin, fuller wines.';
+ drawSk();
+};
+sk.addEventListener('input',outSk);
+new ResizeObserver(drawSk).observe(skf);
+outSk();
+
+/* quiz */
+const Q=[
+{q:'(a) Pale lemon, high acidity, green apple and citrus, a little sweetness, only about 8% alcohol.',o:[['Riesling, Germany',1],['Chardonnay, California',0],['Pinot Grigio, Italy',0],['Sauvignon Blanc, Marlborough',0]],e:'Light, low alcohol and high acid point to a cool climate, and the sweetness comes from stopping fermentation early. That is German Riesling.'},
+{q:'(b) Deep ruby, medium-plus body and tannin, blackberry and plum with black pepper, from a moderate climate.',o:[['Syrah, northern Rhône',1],['Shiraz, Barossa Valley',0],['Cabernet Sauvignon, Bordeaux',0],['Pinot Noir, Burgundy',0]],e:'Black pepper with fresh black fruit means Syrah in a moderate climate. Barossa is warm to hot and would give jammy, baked fruit and higher alcohol.'},
+{q:'(c) Dry, very high acidity, intense gooseberry and passion fruit, a pungent aroma, from a sunny region with cold nights.',o:[['Sauvignon Blanc, Marlborough',1],['Chardonnay, Chablis',0],['Riesling, Germany',0],['Verdejo, Spain',0]],e:'Sunny days ripen the fruit to passion fruit, while cold nights keep the acidity very high. That is Marlborough Sauvignon Blanc.'}
+];
+$('qz').innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><p>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o[0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+$('qz').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b)return;
+ const q=b.closest('.q'),d=Q[+q.dataset.i],o=d.o[+b.dataset.j];
+ q.querySelectorAll('.opt').forEach((x,j)=>{x.classList.toggle('ok',d.o[j][1]===1);x.classList.toggle('no',x===b&&!o[1])});
+ q.querySelector('.fb').textContent=(o[1]?'Correct. ':'Not quite. ')+d.e;
+});
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>

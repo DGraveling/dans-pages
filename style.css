@@ -116,3 +116,5 @@ tbody tr:hover{background:var(--panel)}
 
 @keyframes spin{to{transform:rotate(360deg)}}
 .rays{animation:spin 50s linear infinite}
+
+.two>.callout{align-self:start}

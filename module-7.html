@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage and service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,650;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+.lab{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.thermo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.thermo .fig{min-height:120px;margin:6px 0}
+.tstate{font-family:var(--display);font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.1;margin:8px 0 4px}
+.tstate.g{color:var(--leaf)}.tstate.w{color:var(--claret)}.tstate.c{color:#2f6e9c}
+.two2{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.two2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scenes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.scn{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);transition:transform .2s,border-color .2s}
+.scn:hover{transform:translateY(-3px)}
+.scn.bad:hover{border-color:var(--claret)}.scn.good:hover{border-color:var(--leaf)}
+.scn svg{width:100%;height:auto;display:block;border-radius:12px}
+.scn svg text{stroke:none;fill:#fff;font-size:13px}
+.scn.bad svg text{fill:#2a1d14;font-weight:600}
+.scn ul{margin:10px 0 0;padding-left:1.1em;font-size:15px}
+.scn h3{margin:10px 0 0;font-size:20px}
+.scn.bad h3{color:var(--claret)}.scn.good h3{color:var(--leaf)}
+.co2{background:var(--panel);border-radius:18px;padding:10px}
+.co2 .fig{min-height:300px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start}
+.steps li>span{width:2.2em;height:2.2em;border-radius:50%;background:var(--claret);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.order{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:o}
+.ord{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);transition:transform .2s,border-color .2s}
+.ord:hover{transform:translateY(-3px);border-color:var(--claret)}
+.ord b{font-family:var(--display);font-size:19px;display:block}
+.ord span{font-size:15px;color:var(--muted)}
+.ord .t{display:inline-block;margin-top:6px;font-weight:700;color:var(--claret);font-size:15px}
+.clock{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.clock .meter{grid-template-columns:7em minmax(0,1fr) 5.5em}
+@media(max-width:600px){.clock .meter{grid-template-columns:5.8em minmax(0,1fr) 4.6em}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><b>WSET Level 2 Wines</b><span>Lesson notes</span></div>
+  <nav class="mods" aria-label="Modules">
+   <a href="index.html"><b class="n">1</b> Grape growing</a>
+   <a href="module-2.html"><b class="n">2</b> Winemaking</a>
+   <a href="module-3.html"><b class="n">3</b> Grape varieties</a>
+   <a href="module-4.html"><b class="n">4</b> Regions &amp; labels</a>
+   <a href="module-5.html"><b class="n">5</b> Tasting (SAT)</a>
+   <a href="module-6.html"><b class="n">6</b> Food &amp; wine</a>
+   <a class="cur" href="module-7.html" aria-current="page"><b class="n">7</b> Storage &amp; service</a>
+  </nav>
+  <div class="kicker">Module 7</div>
+  <h1>Storage &amp; service</h1>
+  <p class="lede">Wine is easy to spoil with heat, light and air, and easy to improve with the right temperature, glass and order of service.</p>
+ </div>
+</header>
+
+<section class="band stage" aria-labelledby="tl-h">
+ <div class="wrap">
+  <h2 id="tl-h" style="font-size:26px;color:var(--ink)">Serving temperature lab</h2>
+  <p class="muted" style="margin-bottom:12px">Pick a wine, then drag the thermometer to see what happens when it is too cold or too warm.</p>
+  <div class="lab">
+   <div class="pick">
+    <div class="seg" id="tw" role="group" aria-label="Wines"></div>
+    <label for="tt" class="small muted" style="display:block;margin-top:10px">Serving temperature</label>
+    <input type="range" id="tt" min="2" max="24" step="1" value="8" aria-valuetext="8 degrees">
+    <p class="small muted" style="margin:6px 0 0">Ranges are the usual WSET-style guide and are approximate.</p>
+   </div>
+   <div class="thermo">
+    <div class="fig" id="tf" role="img" aria-label="A temperature scale with the ideal range for the chosen wine highlighted and a marker at the chosen temperature."></div>
+    <div class="tstate" id="ts"></div>
+    <p id="tx" style="margin:0" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div>
+   <h2>Too cold, too warm</h2>
+   <p>Temperature changes how a wine tastes, because it changes which parts you notice.</p>
+   <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Style</th><th>Serve</th><th>Too cold</th><th>Too warm</th></tr></thead>
+    <tbody>
+     <tr><td><b>Sparkling</b></td><td>6 to 10 °C, fridge-cold</td><td>Aromas muted</td><td>CO₂ escapes, the cork pops hard and the wine gushes</td></tr>
+     <tr><td><b>Sweet wine</b></td><td>6 to 10 °C</td><td>Muted fruit</td><td>Acidity fades, sugar feels sticky and heavy</td></tr>
+     <tr><td><b>Light dry whites</b></td><td>7 to 10 °C</td><td>Fruit muted, acidity stands out</td><td>Loses freshness</td></tr>
+     <tr><td><b>Fuller whites</b></td><td>10 to 13 °C</td><td>Fruit muted</td><td>Heavy, alcohol stands out</td></tr>
+     <tr><td><b>Light reds</b></td><td>12 to 14 °C, lightly chilled</td><td>Tannin and acidity harsher</td><td>Flat and alcoholic</td></tr>
+     <tr><td><b>Full-bodied reds</b></td><td>15 to 18 °C</td><td>Tannin harsh and bitter, fruit hidden</td><td>Alcohol burns, wine feels flabby</td></tr>
+    </tbody>
+   </table>
+   </div>
+  </div>
+  <div class="callout" style="margin-top:18px"><b>Red too warm?</b> Twenty minutes in the fridge fixes it. <b>Red too cold?</b> It warms up in the glass. Too cold hides aroma and makes tannin and acidity sharper, and too warm makes alcohol obvious.</div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap">
+  <h2>Storing unopened bottles</h2>
+  <div class="scenes">
+   <div class="scn bad">
+    <svg viewBox="0 0 320 200" role="img" aria-label="A bottle standing upright on a sunny windowsill beside an oven."><rect width="320" height="200" fill="#e8d3a6"/><rect x="14" y="14" width="150" height="110" rx="6" fill="#bfe2f2"/><circle cx="130" cy="44" r="22" fill="#fcd34d"/><g stroke="#f6b81f" stroke-width="3" stroke-linecap="round"><path d="M130 10v8M96 44h8M164 44h-8M106 20l6 6M154 20l-6 6"/></g><rect x="8" y="124" width="162" height="12" fill="#8a5a2b"/><rect x="190" y="70" width="112" height="120" rx="6" fill="#4a4a4a"/><rect x="200" y="100" width="92" height="64" rx="4" fill="#222"/><circle cx="212" cy="86" r="5" fill="#e04b2b"/><circle cx="232" cy="86" r="5" fill="#e04b2b"/><rect x="62" y="60" width="26" height="10" rx="3" fill="#b8b8b8"/><path d="M66 70h18v28c0 8 12 10 12 22v4H54v-4c0-12 12-14 12-22z" fill="#2f4a2a"/><text x="20" y="152" fill="#2a1d14">Light, heat and upright</text></svg>
+    <h3>Don't</h3>
+    <ul><li><b>Sunlight</b> damages the wine.</li><li><b>Heat from the oven</b> ages it fast, and swings in temperature are worse than a steady cool one.</li><li><b>Upright</b>, a cork can dry out and crumble or let air in.</li></ul>
+   </div>
+   <div class="scn good">
+    <svg viewBox="0 0 320 200" role="img" aria-label="Bottles lying on their sides on a rack in a dark cool cupboard."><rect width="320" height="200" fill="#2a1d24"/><g fill="#2f4a2a"><rect x="30" y="40" width="150" height="26" rx="12"/><rect x="30" y="80" width="150" height="26" rx="12"/><rect x="30" y="120" width="150" height="26" rx="12"/></g><g fill="#b8b8b8"><rect x="170" y="48" width="14" height="10" rx="2"/><rect x="170" y="88" width="14" height="10" rx="2"/><rect x="170" y="128" width="14" height="10" rx="2"/></g><rect x="225" y="40" width="48" height="108" rx="24" fill="#3a2a33"/><circle cx="249" cy="124" r="14" fill="#7fb7d6"/><rect x="246" y="56" width="6" height="56" fill="#7fb7d6"/><text x="30" y="178">Cool, dark, steady, on their sides</text></svg>
+    <h3>Do</h3>
+    <ul><li><b>Cool, dark and steady</b>, away from light and heat.</li><li><b>On its side</b> if sealed with a cork, so the cork stays moist.</li><li>Don't expect most wines to improve: they are made to drink soon.</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Once it is open</h2>
+  <div class="two2">
+   <div>
+    <p>Air starts oxidising the wine. The fruit fades and the wine tastes dull and stale. Slow it down by putting the stopper back and keeping it in the fridge, even a red. A vacuum pump that removes the air helps a little more.</p>
+    <p class="small muted">Move the slider to see the trend, and switch the method. The numbers are illustrative.</p>
+    <div class="seg" role="group" aria-label="Storage method"><button type="button" data-m="0" aria-pressed="true">Open on the counter</button><button type="button" data-m="1" aria-pressed="false">Stopper, in the fridge</button><button type="button" data-m="2" aria-pressed="false">Pump, in the fridge</button></div>
+    <label for="dy" class="small muted" style="display:block">Days after opening</label>
+    <input type="range" id="dy" min="0" max="6" step="1" value="2" aria-valuetext="2 days">
+   </div>
+   <div class="clock">
+    <div class="meter"><span>Fruit freshness</span><div class="bar"><i id="fm"></i></div><span class="v" id="fv"></span></div>
+    <p id="fx" style="margin:10px 0 0"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band stage">
+ <div class="wrap two">
+  <div>
+   <h2>Why warm sparkling wine gushes</h2>
+   <p>A liquid holds more dissolved gas when it is cold. Warm it up and the CO₂ leaves the wine, filling the small space under the cork. The pressure rises, so the cork pops harder and the wine foams out, which is a safety risk and a waste.</p>
+   <div class="seg" role="group" aria-label="Temperature"><button type="button" id="c0" aria-pressed="true">Cold (6 °C)</button><button type="button" id="c1" aria-pressed="false">Warm (20 °C)</button></div>
+   <div class="meter"><span>Pressure</span><div class="bar"><i id="pm"></i></div><span class="v" id="pv"></span></div>
+   <h3 style="margin-top:22px">Opening it safely</h3>
+   <ol class="steps">
+    <li><span>1</span><div>Chill thoroughly. An ice bucket of ice and water is much quicker than a fridge.</div></li>
+    <li><span>2</span><div>Hold the bottle at an angle, away from people.</div></li>
+    <li><span>3</span><div>Keep a thumb over the cork, loosen the cage, then turn the bottle rather than the cork.</div></li>
+    <li><span>4</span><div>Let it ease out with a sigh, not a pop.</div></li>
+   </ol>
+  </div>
+  <div class="co2"><div class="fig" id="cf" role="img" aria-label="A bottle showing dissolved CO2 in the wine and in the space under the cork, for cold and warm wine."></div></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Decanting and serving order</h2>
+  <div class="two2">
+   <div>
+    <p><b>Decanting</b> has two jobs: to separate an older wine from its <b>sediment</b>, and to <b>aerate</b> a young, tannic red so it opens up, shows more fruit and tastes a little softer. Very old wines are fragile and need only a short breath of air.</p>
+    <p><b>Serving order:</b> light before full, dry before sweet, young before old.</p>
+   </div>
+   <div class="order" id="ord"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band keys" aria-labelledby="k-h">
+ <div class="wrap">
+  <h2 id="k-h">Key points</h2>
+  <ul>
+   <li><b>Store:</b> cool, dark, steady in temperature, and on their sides if sealed with a cork.</li>
+   <li><b>Avoid:</b> sunlight, heat and big temperature swings.</li>
+   <li><b>Open bottles</b> oxidise: fruit fades. Use the stopper, the fridge, or a vacuum pump.</li>
+   <li><b>Sparkling and sweet wines:</b> serve well chilled, about 6 to 10 °C.</li>
+   <li><b>Light whites:</b> chilled. <b>Light reds:</b> lightly chilled. <b>Full reds:</b> just below room temperature.</li>
+   <li><b>Too cold</b> mutes fruit and sharpens acidity and tannin. <b>Too warm</b> makes alcohol obvious and the wine flabby.</li>
+   <li><b>Warm sparkling wine</b> loses CO₂ into the neck, so the pressure is higher and the wine gushes. Chill it well and open slowly.</li>
+   <li><b>Order:</b> light before full, dry before sweet, young before old.</li>
+  </ul>
+ </div>
+</section>
+
+<nav class="pager wrap" aria-label="Module pages">
+ <a href="module-6.html"><small>Previous</small><b>← 6 Food &amp; wine</b></a>
+ <span class="nx"><small>Next</small><b>End of course notes</b></span>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const TW=[
+{n:'Sparkling',lo:6,hi:10,c:'Foam and gush. CO₂ escapes quickly and the wine loses its crisp freshness.',k:'Aromas are muted and the bubbles feel harsh.'},
+{n:'Sweet wine',lo:6,hi:10,c:'Acidity fades, so the sugar tastes sticky and heavy.',k:'Fruit is muted.'},
+{n:'Chablis',lo:7,hi:10,c:'It loses freshness and tastes dull.',k:'Fruit is muted and acidity stands out.'},
+{n:'California Chardonnay (oaked)',lo:10,hi:13,c:'It tastes heavy and the alcohol stands out.',k:'Fruit and the creamy texture are muted.'},
+{n:'Pinot Noir',lo:12,hi:14,c:'It turns flat and alcoholic.',k:'Tannin and acidity feel harsher and the fruit is hidden.'},
+{n:'Rioja Reserva',lo:15,hi:18,c:'Alcohol burns and the wine feels flabby.',k:'Tannin turns harsh and bitter and the fruit is hidden.'},
+{n:'Barossa Shiraz',lo:15,hi:18,c:'Alcohol burns and the wine feels flabby.',k:'Tannin turns harsh and bitter and the fruit is hidden.'}
+];
+let ti=0;const tf=$('tf'),tt=$('tt');
+const drawT=()=>{
+ const w=TW[ti],t=+tt.value,W=tf.clientWidth,H=tf.clientHeight,ml=16,mr=16,X=v=>ml+(v-2)/22*(W-ml-mr),y=H*.5,sm=W<420;
+ let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="${ml}" y="${y-12}" width="${W-ml-mr}" height="24" rx="12" fill="var(--line)"/><rect x="${X(w.lo)}" y="${y-12}" width="${X(w.hi)-X(w.lo)}" height="24" rx="12" fill="var(--leaf)"/>`;
+ for(let v=2;v<=24;v+=sm?6:4)s+=`<text x="${X(v)}" y="${y+40}" text-anchor="middle" style="font-size:13px;fill:var(--muted)">${v}°</text>`;
+ s+=`<text x="${(X(w.lo)+X(w.hi))/2}" y="${y-24}" text-anchor="middle" style="font-size:13px;font-weight:700">Ideal ${w.lo} to ${w.hi}°C</text>`;
+ s+=`<circle cx="${X(t)}" cy="${y}" r="13" fill="var(--bg)" stroke="var(--claret)" stroke-width="5"/></svg>`;
+ tf.innerHTML=s;
+};
+const outT=()=>{
+ const w=TW[ti],t=+tt.value;
+ tt.setAttribute('aria-valuetext',t+' degrees');
+ const st=t<w.lo?['Too cold','c']:t>w.hi?['Too warm','w']:['Just right','g'];
+ $('ts').textContent=`${t}°C: ${st[0]}`;$('ts').className='tstate '+st[1];
+ $('tx').textContent=t<w.lo?w.k:t>w.hi?w.c:`${w.n} shows its best at this temperature.`;
+ document.querySelectorAll('#tw button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ti));
+ drawT();
+};
+$('tw').innerHTML=TW.map((w,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(w.n)}</button>`).join('');
+$('tw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ti=+b.dataset.i;tt.value=Math.round((TW[ti].lo+TW[ti].hi)/2);outT()});
+tt.addEventListener('input',outT);
+new ResizeObserver(drawT).observe(tf);
+outT();
+
+/* oxidation clock */
+let mi=0;const RATE=[22,8,5],FT=['Fresh','Good','Fading','Dull','Dull','Stale','Stale'];
+const outF=()=>{
+ const d=+$('dy').value,v=Math.max(8,100-d*RATE[mi]);
+ $('dy').setAttribute('aria-valuetext',d+' days');
+ $('fm').style.width=v+'%';$('fv').textContent=v>80?'Fresh':v>55?'Fading':v>30?'Dull':'Stale';
+ $('fx').textContent=d===0?'Just opened: at its best.':v>55?'Still drinking well, with most of the fruit intact.':v>30?'The fruit has faded and the wine is getting flat.':'Oxidised: dull, stale and past its best.';
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mi));
+};
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mi=+b.dataset.m;outF()}));
+$('dy').addEventListener('input',outF);outF();
+
+/* co2 bottle */
+let cs=0;const cf=$('cf');
+const rnd=(()=>{let s=11;return()=>(s=s*16807%2147483647)/2147483647})();
+const dots=Array.from({length:22},()=>[rnd(),rnd()]);
+const drawC=()=>{
+ const W=cf.clientWidth,H=cf.clientHeight,bw=Math.min(W*.5,150),cx=W/2,top=20,bh=H-50,L=cx-bw/2,nw=bw*.3,ny=top+bh*.34,sy=top+bh*.4,wine=cs?'#d9bf5f':'#e8d98a',nIn=cs?15:3;
+ let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="${cx-nw/2-2}" y="${top-6}" width="${nw+4}" height="14" rx="3" fill="#b8b8b8"/><path d="M${cx-nw/2} ${top+8} H${cx+nw/2} V${top+bh*.2} C${cx+nw/2} ${top+bh*.3} ${L+bw} ${top+bh*.32} ${L+bw} ${top+bh*.46} V${top+bh-8} Q${L+bw} ${top+bh} ${L+bw-12} ${top+bh} H${L+12} Q${L} ${top+bh} ${L} ${top+bh-8} V${top+bh*.46} C${L} ${top+bh*.32} ${cx-nw/2} ${top+bh*.3} ${cx-nw/2} ${top+bh*.2}Z" fill="#2f4a2a" opacity=".35" stroke="#2f4a2a" stroke-width="3"/><path d="M${L+2} ${sy+bh*.1} H${L+bw-2} V${top+bh-8} Q${L+bw-2} ${top+bh-3} ${L+bw-12} ${top+bh-3} H${L+14} Q${L+2} ${top+bh-3} ${L+2} ${top+bh-8}Z" fill="${wine}"/>`;
+ dots.forEach((p,i)=>{
+  const inHead=i<nIn;
+  const x=inHead?cx-nw/2+4+p[0]*(nw-8):L+10+p[0]*(bw-20);
+  const y=inHead?top+16+p[1]*(bh*.16):sy+bh*.14+p[1]*(bh*.46);
+  s+=`<circle cx="${x}" cy="${y}" r="${inHead?3.5:3}" fill="${inHead?'#c24a4a':'#fff'}" opacity="${inHead?.95:.8}"/>`;
+ });
+ s+=`<text x="${cx}" y="${H-10}" text-anchor="middle" style="font-size:13px">White: CO₂ in the wine. Red: CO₂ under the cork</text></svg>`;
+ cf.innerHTML=s;
+};
+const outC=()=>{
+ [0,1].forEach(i=>$('c'+i).setAttribute('aria-pressed',i===cs));
+ $('pm').style.width=(cs?92:30)+'%';$('pv').textContent=cs?'High':'Moderate';drawC();
+};
+[0,1].forEach(i=>$('c'+i).addEventListener('click',()=>{cs=i;outC()}));
+new ResizeObserver(drawC).observe(cf);outC();
+
+/* dinner order */
+const O=[['Sparkling','Light, dry, with high acidity. Starts the evening.','6 to 10°C'],['Chablis','Light dry white, after the fizz.','7 to 10°C'],['Rioja Reserva','Fuller red. Decant if it is old or young and tannic, and chill briefly.','15 to 18°C'],['Sweet dessert wine','Sweet comes last, as sweetness would dull the others.','6 to 10°C']];
+$('ord').innerHTML=O.map((o,i)=>`<div class="ord"><b>${i+1}. ${esc(o[0])}</b><span>${esc(o[1])}</span><br><span class="t">${esc(o[2])}</span></div>`).join('');
+
+document.querySelectorAll('.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||''))});
+}
+</script>
+</body>
+</html>
